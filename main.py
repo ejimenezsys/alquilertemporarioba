@@ -1,14 +1,16 @@
+import hashlib
+import hmac
 import json
 import logging
 import os
 import sqlite3
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -24,6 +26,8 @@ DB_PATH = os.getenv("DB_PATH", str(BASE_DIR / "data" / "alquilertemporarioba.db"
 GHL_LOCATION_ID = os.getenv("GHL_LOCATION_ID", "t2fIpY3TpXefz2gBCdRT").strip()
 GHL_PRIVATE_TOKEN = os.getenv("GHL_PRIVATE_TOKEN", "").strip()
 BADI_BOT_SLUG = os.getenv("BADI_BOT_SLUG", "badi---asesor-virtual-670-1").strip()
+ALOJANDO_API_KEY = os.getenv("ALOJANDO_API_KEY", "").strip()
+ALOJANDO_WEBHOOK_SECRET = os.getenv("ALOJANDO_WEBHOOK_SECRET", "").strip()
 
 # Verified Custom Field IDs in Empresa Marcelo (t2fIpY3TpXefz2gBCdRT)
 CF_CHECK_IN = "j3k8sao72ESjrbLoLPne"
@@ -49,12 +53,20 @@ def init_db() -> None:
                 check_out TEXT,
                 huespedes INTEGER DEFAULT 2,
                 idioma TEXT DEFAULT 'es',
+                opcion_web TEXT DEFAULT 'opcionA',
+                moneda TEXT DEFAULT 'USD',
                 mensaje TEXT,
                 ghl_synced INTEGER DEFAULT 0,
                 ghl_contact_id TEXT
             )
             """
         )
+        # Ensure new columns exist on existing local SQLite DBs
+        cols = {row[1] for row in conn.execute("PRAGMA table_info(reservation_inquiries)").fetchall()}
+        if "opcion_web" not in cols:
+            conn.execute("ALTER TABLE reservation_inquiries ADD COLUMN opcion_web TEXT DEFAULT 'opcionA'")
+        if "moneda" not in cols:
+            conn.execute("ALTER TABLE reservation_inquiries ADD COLUMN moneda TEXT DEFAULT 'USD'")
         conn.commit()
 
 
@@ -79,6 +91,8 @@ class InquiryPayload(BaseModel):
     check_out: Optional[str] = Field(default="", max_length=20)
     huespedes: int = Field(default=2, ge=1, le=8)
     idioma: str = Field(default="es", max_length=10)
+    opcion_web: str = Field(default="opcionA", max_length=20)
+    moneda: str = Field(default="USD", max_length=10)
     mensaje: Optional[str] = Field(default="", max_length=1000)
 
 
@@ -91,6 +105,66 @@ def split_name(full_name: str) -> tuple[str, str]:
     return parts[0], " ".join(parts[1:])
 
 
+def calculate_local_quote(apt: dict, check_in_str: str, check_out_str: str, guests: int) -> dict:
+    d_in = date.fromisoformat(check_in_str)
+    d_out = date.fromisoformat(check_out_str)
+    nights = (d_out - d_in).days
+    if nights <= 0:
+        raise ValueError("check_out must be after check_in")
+
+    base = float(apt.get("price_per_night", 25))
+    wknd = float(apt.get("weekend_price", base))
+    # Weekend days in Alojando: [5, 6] => Saturday/Sunday or Fri/Sat (Python weekday: 4=Fri, 5=Sat)
+    nightly_subtotal = 0.0
+    cur = d_in
+    while cur < d_out:
+        nightly_subtotal += wknd if cur.weekday() in (4, 5) else base
+        cur += timedelta(days=1)
+
+    extra_thresh = int(apt.get("extra_guest_threshold") or 0)
+    extra_fee_per_night = float(apt.get("extra_guest_fee") or 0)
+    extra_guest_total = 0.0
+    if extra_thresh > 0 and guests > extra_thresh and extra_fee_per_night > 0:
+        extra_guest_total = (guests - extra_thresh) * extra_fee_per_night * nights
+
+    discount_pct = 0.0
+    if nights >= 28 and apt.get("monthly_discount_pct"):
+        discount_pct = float(apt["monthly_discount_pct"])
+    elif nights >= 7 and apt.get("weekly_discount_pct"):
+        discount_pct = float(apt["weekly_discount_pct"])
+
+    accommodation_raw = nightly_subtotal + extra_guest_total
+    discount_amount = round(accommodation_raw * (discount_pct / 100.0), 2)
+    accommodation_net = round(accommodation_raw - discount_amount, 2)
+    cleaning = float(apt.get("cleaning_fee", 50))
+    total_usd = round(accommodation_net + cleaning, 2)
+    sena_usd = round(total_usd * 0.5, 2)
+    saldo_llegar_usd = round(total_usd - sena_usd, 2)
+
+    airbnb_pct = float((apt.get("ota_markup_pct") or {}).get("airbnb", 20))
+    expedia_pct = float((apt.get("ota_markup_pct") or {}).get("expedia", 30))
+    airbnb_est_usd = round(accommodation_net * (1 + airbnb_pct / 100.0) + cleaning, 2)
+    expedia_est_usd = round(accommodation_net * (1 + expedia_pct / 100.0) + cleaning, 2)
+
+    return {
+        "nights": nights,
+        "meets_min_nights": nights >= int(apt.get("min_nights", 1)),
+        "min_nights": int(apt.get("min_nights", 1)),
+        "fits_capacity": guests <= int(apt.get("guests", 2)),
+        "max_guests": int(apt.get("guests", 2)),
+        "nightly_subtotal_usd": round(nightly_subtotal, 2),
+        "extra_guest_total_usd": round(extra_guest_total, 2),
+        "discount_pct": discount_pct,
+        "discount_amount_usd": discount_amount,
+        "cleaning_fee_usd": cleaning,
+        "total_usd": total_usd,
+        "sena_50_usd": sena_usd,
+        "saldo_llegada_50_usd": saldo_llegar_usd,
+        "savings_vs_airbnb_usd": round(airbnb_est_usd - total_usd, 2),
+        "savings_vs_expedia_usd": round(expedia_est_usd - total_usd, 2),
+    }
+
+
 async def upsert_ghl_contact(data: InquiryPayload) -> Optional[str]:
     if not GHL_PRIVATE_TOKEN or not GHL_LOCATION_ID:
         return None
@@ -98,15 +172,17 @@ async def upsert_ghl_contact(data: InquiryPayload) -> Optional[str]:
     first_name, last_name = split_name(data.nombre)
     unit_clean = (data.unidad or "consulta").strip().lower().replace(" ", "_")
     lang_clean = (data.idioma or "es").strip().lower()
+    opt_clean = (data.opcion_web or "opciona").strip().lower().replace("/", "")
     tags = [
         "web_alquilertemporarioba",
         "solicitud_reserva_web",
         f"unidad_{unit_clean}",
         f"idioma_{lang_clean}",
+        f"diseno_{opt_clean}",
     ]
 
     custom_fields = [
-        {"id": CF_CANAL_ORIGEN, "field_value": "Web Directa alquilertemporarioba.com"},
+        {"id": CF_CANAL_ORIGEN, "field_value": f"Web Directa ({data.opcion_web})"},
         {"id": CF_IDIOMA, "field_value": {"es": "es_ES", "pt": "pt_PT", "en": "en_US"}.get(lang_clean, lang_clean)},
     ]
     if data.check_in:
@@ -121,7 +197,7 @@ async def upsert_ghl_contact(data: InquiryPayload) -> Optional[str]:
         "name": data.nombre.strip(),
         "email": str(data.email).strip().lower(),
         "phone": data.telefono.strip(),
-        "source": "Web Directa alquilertemporarioba.com",
+        "source": f"Web Directa alquilertemporarioba.com ({data.opcion_web})",
         "tags": tags,
         "customFields": custom_fields,
     }
@@ -140,12 +216,26 @@ async def upsert_ghl_contact(data: InquiryPayload) -> Optional[str]:
             return None
         body = resp.json()
         cid = (body.get("contact") or {}).get("id")
-        if cid and data.mensaje:
+        if cid:
+            quote_line = ""
+            if data.check_in and data.check_out:
+                try:
+                    catalog = load_catalog()
+                    apt = next((a for a in catalog["apartments"] if a["unit_code"].lower() == data.unidad.lower()), None)
+                    if apt:
+                        q = calculate_local_quote(apt, data.check_in, data.check_out, data.huespedes)
+                        quote_line = (
+                            f"\nCotización estimada ({q['nights']} noches + US$50 limpieza): "
+                            f"Total US${q['total_usd']} | Seña 50% US${q['sena_50_usd']} | Saldo al llegar US${q['saldo_llegada_50_usd']}"
+                        )
+                except Exception:
+                    pass
             note_text = (
-                f"[Consulta Web alquilertemporarioba.com]\n"
-                f"Unidad solicitada: {data.unidad} | Huéspedes: {data.huespedes}\n"
-                f"Check-in: {data.check_in or '-'} | Check-out: {data.check_out or '-'}\n"
-                f"Mensaje: {data.mensaje}"
+                f"[Consulta Web alquilertemporarioba.com — {data.opcion_web}]\n"
+                f"Unidad: {data.unidad} | Huéspedes: {data.huespedes} | Moneda vista: {data.moneda}\n"
+                f"Check-in: {data.check_in or '-'} | Check-out: {data.check_out or '-'}"
+                f"{quote_line}\n"
+                f"Mensaje: {data.mensaje or '(sin notas)'}"
             )
             await client.post(
                 f"https://services.leadconnectorhq.com/contacts/{cid}/notes",
@@ -155,23 +245,112 @@ async def upsert_ghl_contact(data: InquiryPayload) -> Optional[str]:
         return cid
 
 
-@app.get("/", response_class=HTMLResponse)
-async def home(request: Request):
+def _render_template(request: Request, template_name: str, opcion_label: str):
     catalog = load_catalog()
     return templates.TemplateResponse(
         request=request,
-        name="index.html",
+        name=template_name,
         context={
             "catalog": catalog,
             "apartments_json": json.dumps(catalog["apartments"], ensure_ascii=False),
             "badi_bot_slug": BADI_BOT_SLUG,
+            "opcion_web": opcion_label,
+            "alojando_api_configured": bool(ALOJANDO_API_KEY),
         },
     )
 
 
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    # Default live HOME renders Opcion A (faithful recreation of his previous site on our servers)
+    return _render_template(request, "opcion_a.html", "opcionA")
+
+
+@app.get("/opcionA", response_class=HTMLResponse)
+@app.get("/opciona", response_class=HTMLResponse)
+async def opcion_a(request: Request):
+    return _render_template(request, "opcion_a.html", "opcionA")
+
+
+@app.get("/opcionB", response_class=HTMLResponse)
+@app.get("/opcionb", response_class=HTMLResponse)
+async def opcion_b(request: Request):
+    return _render_template(request, "opcion_b.html", "opcionB")
+
+
 @app.get("/health")
 async def health():
-    return JSONResponse({"status": "ok", "service": "alquilertemporarioba"})
+    return JSONResponse(
+        {
+            "status": "ok",
+            "service": "alquilertemporarioba",
+            "alojando_api_configured": bool(ALOJANDO_API_KEY),
+        }
+    )
+
+
+@app.get("/api/disponibilidad")
+async def check_availability(
+    check_in: str = Query(..., description="YYYY-MM-DD"),
+    check_out: str = Query(..., description="YYYY-MM-DD"),
+    huespedes: int = Query(default=2, ge=1, le=8),
+):
+    try:
+        d_in = date.fromisoformat(check_in)
+        d_out = date.fromisoformat(check_out)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Formato de fecha inválido (usar YYYY-MM-DD).")
+    if d_out <= d_in:
+        raise HTTPException(status_code=422, detail="La fecha de check-out debe ser posterior al check-in.")
+
+    catalog = load_catalog()
+    results = []
+    mode = "alojando_live_api" if ALOJANDO_API_KEY else "local_rates"
+
+    async with httpx.AsyncClient(timeout=12.0) as client:
+        for apt in catalog["apartments"]:
+            local_q = calculate_local_quote(apt, check_in, check_out, huespedes)
+            live_data = None
+            available = local_q["fits_capacity"] and local_q["meets_min_nights"]
+
+            if ALOJANDO_API_KEY and apt.get("alojando_id"):
+                try:
+                    url = f"https://alojando.app/api/v1/alojamientos/{apt['alojando_id']}/cotizacion"
+                    resp = await client.get(
+                        url,
+                        params={"desde": check_in, "hasta": check_out, "huespedes": huespedes},
+                        headers={"Authorization": f"Bearer {ALOJANDO_API_KEY}", "Accept": "application/json"},
+                    )
+                    if resp.status_code == 200:
+                        live_data = resp.json()
+                        if isinstance(live_data, dict) and "disponible" in live_data:
+                            available = bool(live_data["disponible"]) and local_q["fits_capacity"]
+                except Exception as exc:
+                    logger.warning("Alojando API fallback for %s: %s", apt["unit_code"], exc)
+
+            results.append(
+                {
+                    "id": apt["id"],
+                    "unit_code": apt["unit_code"],
+                    "alojando_id": apt.get("alojando_id"),
+                    "available": available,
+                    "instant_booking": bool(apt.get("instant_booking")),
+                    "quote": local_q,
+                    "alojando_live": live_data,
+                }
+            )
+
+    return JSONResponse(
+        {
+            "ok": True,
+            "mode": mode,
+            "check_in": check_in,
+            "check_out": check_out,
+            "huespedes": huespedes,
+            "booking_portal_url": catalog["brand"]["alojando_booking_url"],
+            "results": results,
+        }
+    )
 
 
 @app.post("/api/consulta")
@@ -193,8 +372,8 @@ async def create_inquiry(payload: InquiryPayload):
         conn.execute(
             """
             INSERT INTO reservation_inquiries
-            (created_at, nombre, email, telefono, unidad, check_in, check_out, huespedes, idioma, mensaje, ghl_synced, ghl_contact_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (created_at, nombre, email, telefono, unidad, check_in, check_out, huespedes, idioma, opcion_web, moneda, mensaje, ghl_synced, ghl_contact_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 now_iso,
@@ -206,6 +385,8 @@ async def create_inquiry(payload: InquiryPayload):
                 payload.check_out or "",
                 payload.huespedes,
                 payload.idioma.strip().lower(),
+                payload.opcion_web.strip(),
+                payload.moneda.strip().upper(),
                 (payload.mensaje or "").strip(),
                 1 if ghl_cid else 0,
                 ghl_cid or "",
@@ -221,3 +402,57 @@ async def create_inquiry(payload: InquiryPayload):
         },
         status_code=201,
     )
+
+
+@app.post("/api/webhooks/alojando")
+async def alojando_webhook(
+    request: Request,
+    x_alojando_firma: Optional[str] = Header(default=None, alias="X-Alojando-Firma"),
+):
+    raw_body = await request.body()
+    if ALOJANDO_WEBHOOK_SECRET:
+        expected = hmac.new(ALOJANDO_WEBHOOK_SECRET.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
+        if not x_alojando_firma or not hmac.compare_digest(expected, x_alojando_firma):
+            raise HTTPException(status_code=401, detail="Invalid Alojando webhook signature")
+
+    try:
+        event = json.loads(raw_body.decode("utf-8") or "{}")
+    except Exception:
+        event = {}
+
+    ev_type = str(event.get("evento") or event.get("event") or "unknown")
+    data = event.get("datos") or event.get("data") or event
+    guest = data.get("huesped") or data.get("guest") or {}
+    email = str(guest.get("email") or data.get("email") or "").strip().lower()
+    phone = str(guest.get("telefono") or guest.get("phone") or data.get("telefono") or "").strip()
+    name = str(guest.get("nombre") or data.get("huesped_nombre") or "Huésped Alojando").strip()
+
+    if GHL_PRIVATE_TOKEN and GHL_LOCATION_ID and (email or phone):
+        first_name, last_name = split_name(name)
+        canal = str(data.get("canal") or data.get("channel") or "Alojando").strip()
+        tags = ["alojando_webhook_sync", f"evento_{ev_type.replace('.', '_')}", f"canal_{canal.lower()}"]
+        up_payload: dict = {
+            "locationId": GHL_LOCATION_ID,
+            "firstName": first_name,
+            "lastName": last_name,
+            "name": name,
+            "source": f"Alojando Webhook ({canal})",
+            "tags": tags,
+        }
+        if email:
+            up_payload["email"] = email
+        if phone:
+            up_payload["phone"] = phone
+
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            await client.post(
+                "https://services.leadconnectorhq.com/contacts/upsert",
+                json=up_payload,
+                headers={
+                    "Authorization": f"Bearer {GHL_PRIVATE_TOKEN}",
+                    "Version": "2021-07-28",
+                    "Content-Type": "application/json",
+                },
+            )
+
+    return JSONResponse({"ok": True, "received_event": ev_type})

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alquiler Temporario BA · Departamentos Boutique Av. Córdoba 875</title>
+  <meta name="description" content="6 departamentos boutique en Av. Córdoba 875, Microcentro / San Nicolás, Buenos Aires. Ahorra hasta 30% reservando directo con Marcelo Badaracco." />
+  <link rel="icon" href="{{ catalog.brand.favicon }}" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo-wrap">
+          <img src="{{ catalog.brand.logo_dark }}" alt="Marcelo Badaracco" width="90" height="28" />
+        </span>
+        <span class="brand-text">
+          <strong>Alquiler Temporario BA</strong>
+          <small data-i18n="brandSub">Av. Córdoba 875 · Microcentro</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#propiedades" data-i18n="navUnits">Propiedades</a>
+        <a href="#ubicacion" data-i18n="navLocation">Ubicación</a>
+        <a href="#consulta" data-i18n="navBook">Reservar directo</a>
+        <a href="/opcionA" data-i18n="navAltB">Ver Opción A</a>
+      </nav>
+      <div class="header-actions">
+        <select id="currency-select" class="currency-select" aria-label="Moneda">
+          <option value="USD" selected>USD</option>
+          <option value="ARS">ARS</option>
+          <option value="BRL">BRL</option>
+          <option value="EUR">EUR</option>
+          <option value="CLP">CLP</option>
+        </select>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn is-active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a class="btn btn-dark btn-sm" href="https://wa.me/5491158562403" target="_blank" rel="noopener noreferrer" data-i18n="navWa">WhatsApp Directo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media">
+        <img src="{{ catalog.brand.hero_image }}" alt="Microcentro de Buenos Aires y Obelisco" fetchpriority="high" width="1600" height="900" />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-top">
+          <span class="eyebrow" data-i18n="heroEyebrow">Avenida Córdoba 875 (y Suipacha) · Microcentro / San Nicolás</span>
+          <h1 data-i18n="heroTitleB">Tus departamentos en el corazón de Buenos Aires, a tarifa directa real</h1>
+          <p class="hero-lead" data-i18n="heroLeadB">6 unidades seleccionadas en Av. Córdoba 875 (a 4 cuadras del Obelisco y Teatro Colón). Ahorra hasta 30% frente a portales y coordina directo con Marcelo.</p>
+          <div class="hero-ctas">
+            <a href="#propiedades" class="btn btn-gold" data-i18n="heroCtaPrimary">Ver propiedades</a>
+            <a href="#consulta" class="btn btn-outline-light" data-i18n="heroCtaSecondary">Cotizar estadía directa</a>
+          </div>
+        </div>
+
+        <form id="search-form" class="search-bar" novalidate>
+          <div class="search-bar-title" data-i18n="searchTitle">¿Cuándo querés viajar?</div>
+          <div class="search-field">
+            <label for="search_in" data-i18n="searchIn">Check-in</label>
+            <input type="date" id="search_in" name="check_in" required />
+          </div>
+          <div class="search-field">
+            <label for="search_out" data-i18n="searchOut">Check-out</label>
+            <input type="date" id="search_out" name="check_out" required />
+          </div>
+          <div class="search-field">
+            <label for="search_guests" data-i18n="searchGuests">Huéspedes</label>
+            <select id="search_guests" name="huespedes">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold" data-i18n="searchBtn">Buscar disponibilidad</button>
+        </form>
+        <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="value-strip">
+      <div class="container value-grid">
+        <article class="value-item">
+          <h2 data-i18n="val1Title">Ahorro real vs Booking, Airbnb y Expedia</h2>
+          <p data-i18n="val1Body">Los portales suman entre 5% y 30% de recargo sobre nuestras unidades. Reservando directo accedes a la tarifa base + US$50 limpieza única.</p>
+        </article>
+        <article class="value-item">
+          <h2 data-i18n="val2Title">50% de seña para bloquear fechas</h2>
+          <p data-i18n="val2Body">Confirmas tu estadía con la seña del 50% y abonas el 50% restante en efectivo al ingresar al departamento.</p>
+        </article>
+        <article class="value-item">
+          <h2 data-i18n="val3Title">Av. Córdoba 875 · A pie de todo</h2>
+          <p data-i18n="val3Body">A 3 cuadras de Galerías Pacífico, 4 del Obelisco y Teatro Colón, con Subtes B, C y D a 2 cuadras.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="propiedades" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Colección Av. Córdoba 875</span>
+          <h2 data-i18n="unitsTitle">Nuestras 6 propiedades</h2>
+          <p class="section-desc" data-i18n="unitsDesc">Todas en Avenida Córdoba 875 · Sin comisiones intermediarias · Check-out 10:00 hs.</p>
+        </div>
+
+        <div class="units-grid">
+          {% for apt in catalog.apartments %}
+          <article class="unit-card" data-unit-id="{{ apt.id }}">
+            <div class="unit-media">
+              <img src="{{ apt.image }}" alt="{{ apt.i18n.es.name }}" loading="lazy" width="1200" height="900" />
+              <span class="unit-badge" data-unit-field="badge">{{ apt.i18n.es.badge }}</span>
+            </div>
+            <div class="unit-body">
+              <h3 data-unit-field="name">{{ apt.i18n.es.name }}</h3>
+              <p class="unit-subtitle" data-unit-field="subtitle">{{ apt.i18n.es.subtitle }}</p>
+              <p class="unit-summary" data-unit-field="summary">{{ apt.i18n.es.summary }}</p>
+              <ul class="unit-specs">
+                <li><strong>{{ apt.guests }}</strong> <span data-i18n="specGuests">huéspedes</span></li>
+                <li><strong>{{ apt.bathrooms }}</strong> <span data-i18n="specBaths">baño(s)</span></li>
+                <li><strong>Check-in {{ apt.check_in_time }}</strong></li>
+              </ul>
+              <div class="unit-price-row">
+                <div class="unit-price">
+                  <span data-price-usd="true">US$ {{ apt.price_per_night }}</span>
+                  <small data-i18n="perNightWord">/ noche</small>
+                </div>
+                <span class="unit-clean-note" data-cleaning-note="true">+ limpieza US$ {{ apt.cleaning_fee }}</span>
+              </div>
+              <div class="unit-quote-box" data-quote-box="true"></div>
+              <div class="unit-actions">
+                <button type="button" class="btn btn-outline-dark btn-sm js-open-unit" data-unit-id="{{ apt.id }}" data-i18n="btnDetails">Ver fotos y detalle</button>
+                <a href="#consulta" class="btn btn-gold btn-sm js-select-unit" data-unit-code="{{ apt.unit_code }}" data-i18n="btnQuote">Consultar / Reservar</a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="section section-alt">
+      <div class="container location-grid">
+        <div class="location-copy">
+          <span class="section-kicker" data-i18n="locKicker">Ubicación estratégica</span>
+          <h2 data-i18n="locTitle">Avenida Córdoba 875: caminás a todo Buenos Aires</h2>
+          <p data-i18n="locBody">Edificio tranquilo y seguro entre Microcentro y San Nicolás, rodeado de cafés, subtes, polo financiero y calle Florida.</p>
+          <ul class="landmarks-list">
+            <li><span>3 min</span> <span data-i18n="lm1">Galerías Pacífico & Florida</span></li>
+            <li><span>4 min</span> <span data-i18n="lm2">Obelisco & Teatro Colón</span></li>
+            <li><span>10 min</span> <span data-i18n="lm3">Buquebus & Puerto Madero</span></li>
+            <li><span>15 min</span> <span data-i18n="lm4">Aeroparque (5 km)</span></li>
+          </ul>
+        </div>
+        <div class="location-card">
+          <h3 data-i18n="hostCardTitle">Hablemos directo con tu anfitrión</h3>
+          <p data-i18n="hostCardBody">¿Consultas sobre horarios de llegada, estadías mensuales o disponibilidad combinada para grupos? Escríbenos por WhatsApp o chatea con Badi.</p>
+          <div class="host-meta">
+            <div><strong>Anfitrión:</strong> Marcelo Badaracco</div>
+            <div><strong>WhatsApp:</strong> <a href="https://wa.me/5491158562403" target="_blank" rel="noopener noreferrer">+54 9 11 5856 2403</a></div>
+            <div><strong>Email:</strong> <a href="mailto:mbadarac@outlook.com">mbadarac@outlook.com</a></div>
+          </div>
+          <a href="https://wa.me/5491158562403" target="_blank" rel="noopener noreferrer" class="btn btn-dark" data-i18n="hostWaBtn">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="consulta" class="section">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <span class="section-kicker" data-i18n="bookKicker">Reserva Directa</span>
+          <h2 data-i18n="bookTitle">Solicita confirmación o cotización</h2>
+          <p data-i18n="bookLead">Déjanos tus fechas y te confirmamos disponibilidad real al instante en todos nuestros canales.</p>
+          <ul class="booking-perks">
+            <li data-i18n="perk1">Confirmación directa con Marcelo Badaracco</li>
+            <li data-i18n="perk2">Sincronización de fechas en tiempo real</li>
+            <li data-i18n="perk3">Descuentos especiales por estadías semanales/mensuales (1E)</li>
+          </ul>
+        </div>
+
+        <form id="inquiry-form" class="inquiry-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nombre" data-i18n="lblName">Nombre completo</label>
+              <span id="nombre-hint" class="field-hint" data-i18n="hintName">Ej.: Camila López</span>
+              <input type="text" id="nombre" name="nombre" required minlength="2" autocomplete="name" aria-invalid="false" aria-describedby="nombre-hint" data-error="nombre-error" />
+              <div id="nombre-error" class="error-msg"><span role="img" aria-label="Error">⚠</span> <span data-i18n="errName">Ingresa tu nombre completo (mínimo 2 letras).</span></div>
+            </div>
+            <div class="field">
+              <label for="email" data-i18n="lblEmail">Correo electrónico</label>
+              <span id="email-hint" class="field-hint" data-i18n="hintEmail">Formato: nombre@correo.com</span>
+              <input type="email" id="email" name="email" required autocomplete="email" aria-invalid="false" aria-describedby="email-hint" data-error="email-error" />
+              <div id="email-error" class="error-msg"><span role="img" aria-label="Error">⚠</span> <span data-i18n="errEmail">Ingresa un correo electrónico válido.</span></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="telefono" data-i18n="lblPhone">WhatsApp / Teléfono</label>
+              <span id="telefono-hint" class="field-hint" data-i18n="hintPhone">Incluye código de país (ej. +54 9 11 5555 1234)</span>
+              <input type="tel" id="telefono" name="telefono" required minlength="6" autocomplete="tel" aria-invalid="false" aria-describedby="telefono-hint" data-error="telefono-error" />
+              <div id="telefono-error" class="error-msg"><span role="img" aria-label="Error">⚠</span> <span data-i18n="errPhone">Ingresa un número de WhatsApp o teléfono válido.</span></div>
+            </div>
+            <div class="field">
+              <label for="unidad" data-i18n="lblUnit">Departamento de interés</label>
+              <span id="unidad-hint" class="field-hint" data-i18n="hintUnit">Elige una de nuestras 6 unidades o consulta recomendación</span>
+              <select id="unidad" name="unidad" aria-invalid="false" aria-describedby="unidad-hint">
+                {% for apt in catalog.apartments %}
+                <option value="{{ apt.unit_code }}">{{ apt.unit_code }} — US$ {{ apt.price_per_night }}/noche (máx. {{ apt.guests }} pax)</option>
+                {% endfor %}
+                <option value="consulta" selected>Consultar mejor opción disponible</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row three-cols">
+            <div class="field">
+              <label for="check_in" data-i18n="lblCheckIn">Check-in</label>
+              <span id="checkin-hint" class="field-hint" data-i18n="hintOptional">Opcional</span>
+              <input type="date" id="check_in" name="check_in" aria-invalid="false" aria-describedby="checkin-hint" />
+            </div>
+            <div class="field">
+              <label for="check_out" data-i18n="lblCheckOut">Check-out</label>
+              <span id="checkout-hint" class="field-hint" data-i18n="hintAfter">Posterior al check-in</span>
+              <input type="date" id="check_out" name="check_out" aria-invalid="false" aria-describedby="checkout-hint" />
+            </div>
+            <div class="field">
+              <label for="huespedes" data-i18n="lblGuests">Huéspedes</label>
+              <span id="huespedes-hint" class="field-hint" data-i18n="hintMaxGuests">1 a 3 personas</span>
+              <select id="huespedes" name="huespedes" aria-invalid="false" aria-describedby="huespedes-hint">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensaje" data-i18n="lblMessage">Mensaje o horario de llegada</label>
+            <span id="mensaje-hint" class="field-hint" data-i18n="hintMessage">Consultas de horario, estadía larga, etc.</span>
+            <textarea id="mensaje" name="mensaje" rows="3" aria-invalid="false" aria-describedby="mensaje-hint"></textarea>
+          </div>
+
+          <div>
+            <button type="submit" id="submit-btn" class="btn btn-gold btn-full" data-i18n="btnSubmit">Enviar solicitud directa</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Alquiler Temporario BA · Marcelo Badaracco</strong>
+        <p>Av. Córdoba 875 · Microcentro / San Nicolás · Buenos Aires, Argentina</p>
+      </div>
+      <div class="footer-links">
+        <a href="/opcionA">Ver Opción A (Clásica Oscura)</a>
+        <a href="/opcionB">Opción B (Boutique Editorial)</a>
+        <a href="https://wa.me/5491158562403" target="_blank" rel="noopener noreferrer">WhatsApp +54 9 11 5856 2403</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="unit-dialog" class="unit-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <div>
+          <span class="dialog-badge" id="dialog-badge"></span>
+          <h2 id="dialog-title"></h2>
+        </div>
+        <button type="button" id="dialog-close" class="dialog-close" aria-label="Cerrar detalle">&times;</button>
+      </div>
+      <img id="dialog-img" class="dialog-main-img" src="" alt="" width="1200" height="800" fetchpriority="low" />
+      <div id="dialog-thumbs" class="dialog-thumbs"></div>
+      <p id="dialog-subtitle" class="dialog-subtitle"></p>
+      <p id="dialog-details" class="dialog-details"></p>
+      <div id="dialog-quote-panel" class="dialog-quote-panel"></div>
+      <ul id="dialog-amenities" class="dialog-amenities"></ul>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-book-btn" class="btn btn-gold" data-i18n="btnQuote">Consultar / Reservar</button>
+        <button type="button" id="dialog-cancel-btn" class="btn btn-outline-dark" data-i18n="btnClose">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    window.__APARTMENTS__ = {{ apartments_json | safe }};
+    window.__OPCION_WEB__ = "{{ opcion_web }}";
+  </script>
+  <script src="/static/js/app.js" defer></script>
+  <script src="https://passportai.app/static/widget/bot-embed.js" data-bot="{{ badi_bot_slug }}" async></script>
+</body>
+</html>
