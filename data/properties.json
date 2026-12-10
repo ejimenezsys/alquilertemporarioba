@@ -1,0 +1,171 @@
+{
+  "brand": {
+    "name": "Alquiler Temporario BA",
+    "host": "Marcelo Badaracco",
+    "zone": "Av. Córdoba y Suipacha · Microcentro / San Nicolás",
+    "city": "Buenos Aires, Argentina",
+    "whatsapp_e164": "+5491158562403",
+    "whatsapp_link": "https://wa.me/5491158562403",
+    "email": "mbadarac@outlook.com",
+    "starting_price_note": "Desde US$ 28.50 / noche · Tarifa directa sin comisiones de Booking ni Expedia"
+  },
+  "apartments": [
+    {
+      "id": "1a",
+      "code": "1A",
+      "tag": "unidad_1a",
+      "image": "/static/images/depto_1a.jpg",
+      "guests": 2,
+      "rooms": 2,
+      "bathrooms": 1,
+      "area_m2": 42,
+      "reference_rate_usd": 33,
+      "featured": true,
+      "i18n": {
+        "es": {
+          "name": "Departamento 1A",
+          "subtitle": "2 Ambientes Boutique · Hasta 2 huéspedes",
+          "badge": "Más elegido para estadías largas",
+          "summary": "Departamento de 2 ambientes con dormitorio independiente y living luminoso sobre el corredor Av. Córdoba y Suipacha, a pasos del Obelisco y Teatro Colón.",
+          "details": "Ideal para parejas, viajes corporativos o trabajo remoto que buscan separar el espacio de descanso del área de estar y trabajo. Cocina equipada, climatización frío/calor, Wi-Fi de alta velocidad y cerradura práctica para llegadas coordinadas.",
+          "amenities": ["2 ambientes separados", "Hasta 2 huéspedes", "1 baño completo", "Wi-Fi fibra + escritorio", "Cocina equipada", "Aire acondicionado frío/calor", "Smart TV", "Ropa blanca hotelera"]
+        },
+        "pt": {
+          "name": "Apartamento 1A",
+          "subtitle": "2 Ambientes Boutique · Até 2 hóspedes",
+          "badge": "Favorito para estadias longas",
+          "summary": "Apartamento de 2 ambientes com quarto privativo e sala iluminada na região da Av. Córdoba e Suipacha, a poucos passos do Obelisco e Teatro Colón.",
+          "details": "Ideal para casais, viagens corporativas ou trabalho remoto que preferem separar a área de descanso da sala de estar. Cozinha equipada, ar-condicionado, Wi-Fi rápido e atendimento direto com o anfitrião.",
+          "amenities": ["2 ambientes separados", "Até 2 hóspedes", "1 banheiro completo", "Wi-Fi rápido + espaço trabalho", "Cozinha equipada", "Ar-condicionado", "Smart TV", "Enxoval padrão hotel"]
+        },
+        "en": {
+          "name": "Apartment 1A",
+          "subtitle": "1-Bedroom Boutique Suite · Up to 2 guests",
+          "badge": "Guest favorite for extended stays",
+          "summary": "Bright 2-room apartment with separate bedroom and living area near Av. Córdoba & Suipacha, walking distance to the Obelisco and Teatro Colón.",
+          "details": "Designed for couples, executives, or remote workers looking for privacy between the bedroom and living/work space. Full kitchen, climate control, high-speed Wi-Fi, and direct local host support.",
+          "amenities": ["1 separate bedroom + living", "Up to 2 guests", "1 full bathroom", "High-speed Wi-Fi + desk", "Equipped kitchen", "Heating & AC", "Smart TV", "Fresh linens & towels"]
+        }
+      }
+    },
+    {
+      "id": "1b",
+      "code": "1B",
+      "tag": "unidad_1b",
+      "image": "/static/images/depto_1b.jpg",
+      "guests": 2,
+      "rooms": 1,
+      "bathrooms": 1,
+      "area_m2": 32,
+      "reference_rate_usd": 29,
+      "featured": false,
+      "i18n": {
+        "es": {
+          "name": "Departamento 1B",
+          "subtitle": "Monoambiente Ejecutivo · Hasta 2 huéspedes",
+          "badge": "Ideal trabajo remoto",
+          "summary": "Monoambiente funcional y luminoso en pleno Microcentro porteño, pensado para viajeros ágiles, profesionales y escapadas urbanas.",
+          "details": "Ubicación estratégica con acceso inmediato a líneas de subte, Galerías Pacífico y polo teatral de Av. Corrientes. Equipado con cocina integrada, sector de trabajo, Wi-Fi estable y atención directa sin intermediarios.",
+          "amenities": ["Monoambiente luminoso", "Hasta 2 huéspedes", "1 baño completo", "Zona de trabajo + Wi-Fi", "Kitchenette equipada", "Aire acondicionado frío/calor", "Smart TV", "Seguridad en edificio"]
+        },
+        "pt": {
+          "name": "Apartamento 1B",
+          "subtitle": "Estúdio Executivo · Até 2 hóspedes",
+          "badge": "Ideal para trabalho remoto",
+          "summary": "Estúdio funcional e iluminado no coração do Microcentro portenho, perfeito para viagens práticas, trabalho remoto e turismo urbano.",
+          "details": "Localização estratégica com fácil acesso ao metrô, Galerías Pacífico e teatros da Av. Corrientes. Cozinha integrada, bancada para notebook, Wi-Fi estável e reserva direta com tarifa transparente.",
+          "amenities": ["Estúdio iluminado", "Até 2 hóspedes", "1 banheiro completo", "Espaço home office + Wi-Fi", "Cozinha compacta", "Ar-condicionado", "Smart TV", "Portaria segura"]
+        },
+        "en": {
+          "name": "Apartment 1B",
+          "subtitle": "Executive Studio · Up to 2 guests",
+          "badge": "Remote-work friendly",
+          "summary": "Smart, sunlit studio apartment in downtown Buenos Aires built for agile city breaks, business stays, and remote professionals.",
+          "details": "Steps from subway lines, Galerías Pacífico, and Corrientes Avenue theaters. Features a practical workspace, reliable Wi-Fi, equipped kitchenette, and direct owner pricing with zero OTA fees.",
+          "amenities": ["Bright open studio", "Up to 2 guests", "1 full bathroom", "Work desk + fast Wi-Fi", "Equipped kitchenette", "Heating & AC", "Smart TV", "Secure building"]
+        }
+      }
+    },
+    {
+      "id": "1c",
+      "code": "1C",
+      "tag": "unidad_1c",
+      "image": "/static/images/depto_1c.jpg",
+      "guests": 3,
+      "rooms": 1,
+      "bathrooms": 2,
+      "area_m2": 48,
+      "reference_rate_usd": 34,
+      "featured": true,
+      "i18n": {
+        "es": {
+          "name": "Departamento 1C",
+          "subtitle": "Gran Monoambiente · Hasta 3 huéspedes · 2 Baños",
+          "badge": "Doble baño · San Nicolás",
+          "summary": "Amplio monoambiente en zona San Nicolás con capacidad para hasta 3 huéspedes y el diferencial poco común de contar con 2 baños.",
+          "details": "Pensado para pequeños grupos, familias o colegas que comparten estadía en el centro y valoran comodidad extra y dos baños completos para salir sin esperas a recorrer Buenos Aires o asistir a reuniones.",
+          "amenities": ["Gran monoambiente amplio", "Hasta 3 huéspedes", "2 baños", "Wi-Fi alta velocidad", "Cocina completa", "Aire acondicionado", "Espacio comedor", "Acceso subte a metros"]
+        },
+        "pt": {
+          "name": "Apartamento 1C",
+          "subtitle": "Amplo Estúdio · Até 3 hóspedes · 2 Banheiros",
+          "badge": "2 Banheiros · San Nicolás",
+          "summary": "Estúdio amplo na região de San Nicolás para até 3 pessoas, com o grande diferencial de oferecer 2 banheiros para mais conforto.",
+          "details": "Excelente opção para amigos, pequenas famílias ou viagens de trabalho em dupla/trio no centro de Buenos Aires, unindo amplitude e praticidade a poucos minutos dos principais pontos turísticos.",
+          "amenities": ["Estúdio amplo", "Até 3 hóspedes", "2 banheiros", "Wi-Fi rápido", "Cozinha equipada", "Ar-condicionado", "Área de refeições", "Perto de metrô e atrações"]
+        },
+        "en": {
+          "name": "Apartment 1C",
+          "subtitle": "Oversized Studio · Up to 3 guests · 2 Bathrooms",
+          "badge": "Rare 2-bath layout · San Nicolás",
+          "summary": "Generously sized studio in San Nicolás accommodating up to 3 guests, uniquely equipped with 2 bathrooms for extra comfort.",
+          "details": "A standout choice for small groups, colleagues, or three-person trips in central Buenos Aires—giving everyone morning flexibility with two bathrooms right near theaters and cafés.",
+          "amenities": ["Oversized studio layout", "Up to 3 guests", "2 bathrooms", "High-speed Wi-Fi", "Full kitchen", "Climate control", "Dining corner", "Walkable transit hub"]
+        }
+      }
+    },
+    {
+      "id": "2d",
+      "code": "2D",
+      "tag": "unidad_2d",
+      "image": "/static/images/depto_2d.jpg",
+      "guests": 2,
+      "rooms": 1,
+      "bathrooms": 1,
+      "area_m2": 36,
+      "reference_rate_usd": 31,
+      "featured": false,
+      "i18n": {
+        "es": {
+          "name": "Departamento 2D",
+          "subtitle": "Amplio Monoambiente · Hasta 2 huéspedes",
+          "badge": "Preferido de Booking",
+          "summary": "Amplio monoambiente de estética cálida en el corazón del Microcentro, muy elegido por huéspedes recurrentes que vuelven a reservar directo.",
+          "details": "Distribución cómoda y luminosa con cama confortable, mesa para comer o trabajar y cocina equipada a minutos caminando de Av. 9 de Julio, Galerías Pacífico y Puerto Madero.",
+          "amenities": ["Amplio monoambiente", "Hasta 2 huéspedes", "1 baño completo", "Wi-Fi estable", "Cocina completa", "Aire acondicionado", "Smart TV", "Atención personalizada"]
+        },
+        "pt": {
+          "name": "Apartamento 2D",
+          "subtitle": "Amplo Estúdio · Até 2 hóspedes",
+          "badge": "Favorito de hóspedes recorrentes",
+          "summary": "Estúdio espaçoso e aconchegante no coração do Microcentro, muito procurado por viajantes que voltam a Buenos Aires e reservam direto.",
+          "details": "Planta bem aproveitada com cama confortável, espaço para trabalhar ou jantar e cozinha equipada a poucos minutos a pé da Av. 9 de Julio e Puerto Madero.",
+          "amenities": ["Estúdio espaçoso", "Até 2 hóspedes", "1 banheiro completo", "Wi-Fi estável", "Cozinha equipada", "Ar-condicionado", "Smart TV", "Atendimento direto"]
+        },
+        "en": {
+          "name": "Apartment 2D",
+          "subtitle": "Spacious Studio · Up to 2 guests",
+          "badge": "Returning-guest favorite",
+          "summary": "Spacious, warm downtown studio frequently rebooked directly by repeat visitors to Buenos Aires.",
+          "details": "Clean modern layout with comfortable bedding, dining/work nook, and equipped kitchen an easy walk from Av. 9 de Julio, Galerías Pacífico, and Puerto Madero.",
+          "amenities": ["Spacious studio", "Up to 2 guests", "1 full bathroom", "Reliable Wi-Fi", "Full kitchen", "AC & heating", "Smart TV", "Direct host concierge"]
+        }
+      }
+    }
+  ],
+  "other_units_note": {
+    "es": "También disponemos de opciones adicionales según fechas (1D, 1E, zona Golf y Casa 14). Consulta tu fecha y te asignamos la mejor unidad disponible.",
+    "pt": "Também contamos com opções adicionais conforme a data (1D, 1E, região Golf e Casa 14). Consulte suas datas para indicarmos a melhor unidade.",
+    "en": "Additional units may also be available depending on dates (1D, 1E, Golf area, and Casa 14). Ask for your dates and we will match the best option."
+  }
+}
