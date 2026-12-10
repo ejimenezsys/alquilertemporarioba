@@ -326,13 +326,26 @@ async def check_availability(
                     url = f"https://alojando.app/api/v1/alojamientos/{apt['alojando_id']}/cotizacion"
                     resp = await client.get(
                         url,
-                        params={"desde": check_in, "hasta": check_out, "huespedes": huespedes},
+                        params={"check_in": check_in, "check_out": check_out, "huespedes": huespedes},
                         headers={"Authorization": f"Bearer {ALOJANDO_API_KEY}", "Accept": "application/json"},
                     )
                     if resp.status_code == 200:
                         live_data = resp.json()
-                        if isinstance(live_data, dict) and "disponible" in live_data:
-                            available = bool(live_data["disponible"]) and local_q["fits_capacity"]
+                        if isinstance(live_data, dict):
+                            live_disp = live_data.get("disponible")
+                            if live_disp is not None:
+                                available = (
+                                    bool(live_disp)
+                                    and bool(live_data.get("cumple_estadia_minima", local_q["meets_min_nights"]))
+                                    and not bool(live_data.get("supera_huespedes_max", not local_q["fits_capacity"]))
+                                )
+                            imp = live_data.get("importe")
+                            if isinstance(imp, dict) and imp.get("total") is not None:
+                                total_live = round(float(imp["total"]), 2)
+                                sena_live = round(total_live * 0.5, 2)
+                                local_q["total_usd"] = total_live
+                                local_q["sena_50_usd"] = sena_live
+                                local_q["saldo_llegada_50_usd"] = round(total_live - sena_live, 2)
                 except Exception as exc:
                     logger.warning("Alojando API fallback for %s: %s", unit_code, exc)
 
@@ -412,16 +425,30 @@ async def create_inquiry(payload: InquiryPayload):
     )
 
 
+def _verify_alojando_signature(raw_body: bytes, signature_header: Optional[str], secret: str) -> bool:
+    if not signature_header:
+        return False
+    parts = {}
+    for item in signature_header.split(","):
+        if "=" in item:
+            k, v = item.split("=", 1)
+            parts[k.strip()] = v.strip()
+    if "t" in parts and "v1" in parts:
+        signed_payload = parts["t"].encode("utf-8") + b"." + raw_body
+        expected_v1 = hmac.new(secret.encode("utf-8"), signed_payload, hashlib.sha256).hexdigest()
+        return hmac.compare_digest(expected_v1, parts["v1"])
+    expected_raw = hmac.new(secret.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected_raw, signature_header.strip())
+
+
 @app.post("/api/webhooks/alojando")
 async def alojando_webhook(
     request: Request,
     x_alojando_firma: Optional[str] = Header(default=None, alias="X-Alojando-Firma"),
 ):
     raw_body = await request.body()
-    if ALOJANDO_WEBHOOK_SECRET:
-        expected = hmac.new(ALOJANDO_WEBHOOK_SECRET.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
-        if not x_alojando_firma or not hmac.compare_digest(expected, x_alojando_firma):
-            raise HTTPException(status_code=401, detail="Invalid Alojando webhook signature")
+    if ALOJANDO_WEBHOOK_SECRET and not _verify_alojando_signature(raw_body, x_alojando_firma, ALOJANDO_WEBHOOK_SECRET):
+        raise HTTPException(status_code=401, detail="Invalid Alojando webhook signature")
 
     try:
         event = json.loads(raw_body.decode("utf-8") or "{}")
