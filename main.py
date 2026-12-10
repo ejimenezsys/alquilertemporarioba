@@ -71,7 +71,7 @@ def init_db() -> None:
 
 
 def load_catalog() -> dict:
-    with open(BASE_DIR / "data" / "properties.json", encoding="utf-8") as f:
+    with open(BASE_DIR / "catalog" / "properties.json", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -221,7 +221,14 @@ async def upsert_ghl_contact(data: InquiryPayload) -> Optional[str]:
             if data.check_in and data.check_out:
                 try:
                     catalog = load_catalog()
-                    apt = next((a for a in catalog["apartments"] if a["unit_code"].lower() == data.unidad.lower()), None)
+                    apt = next(
+                        (
+                            a
+                            for a in catalog["apartments"]
+                            if (a.get("unit_code") or a.get("code") or a.get("id", "")).lower() == data.unidad.lower()
+                        ),
+                        None,
+                    )
                     if apt:
                         q = calculate_local_quote(apt, data.check_in, data.check_out, data.huespedes)
                         quote_line = (
@@ -309,6 +316,7 @@ async def check_availability(
 
     async with httpx.AsyncClient(timeout=12.0) as client:
         for apt in catalog["apartments"]:
+            unit_code = apt.get("unit_code") or apt.get("code") or apt.get("id", "")
             local_q = calculate_local_quote(apt, check_in, check_out, huespedes)
             live_data = None
             available = local_q["fits_capacity"] and local_q["meets_min_nights"]
@@ -326,12 +334,12 @@ async def check_availability(
                         if isinstance(live_data, dict) and "disponible" in live_data:
                             available = bool(live_data["disponible"]) and local_q["fits_capacity"]
                 except Exception as exc:
-                    logger.warning("Alojando API fallback for %s: %s", apt["unit_code"], exc)
+                    logger.warning("Alojando API fallback for %s: %s", unit_code, exc)
 
             results.append(
                 {
                     "id": apt["id"],
-                    "unit_code": apt["unit_code"],
+                    "unit_code": unit_code,
                     "alojando_id": apt.get("alojando_id"),
                     "available": available,
                     "instant_booking": bool(apt.get("instant_booking")),
