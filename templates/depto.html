@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ apt.i18n.es.name }} · Alquiler Temporario BA</title>
+  <meta name="description" content="{{ apt.i18n.es.summary }}" />
+  <link rel="icon" href="{{ catalog.brand.favicon }}" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-logo-wrap">
+          <img src="{{ catalog.brand.logo_dark }}" alt="Marcelo Badaracco" width="90" height="28" />
+        </span>
+        <span class="brand-text">
+          <strong>Alquiler Temporario BA</strong>
+          <small data-i18n="brandSub">Av. Córdoba 875 · Microcentro</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación departamento">
+        <a href="/" data-i18n="navBackAll">← Todas las propiedades</a>
+        <a href="#galeria" data-i18n="navGallery">Fotos</a>
+        <a href="#calendario-consulta" data-i18n="navCalendar">Calendario y consulta</a>
+      </nav>
+      <div class="header-actions">
+        <select id="currency-select" class="currency-select" aria-label="Moneda">
+          <option value="USD" selected>USD</option>
+          <option value="ARS">ARS</option>
+          <option value="BRL">BRL</option>
+          <option value="EUR">EUR</option>
+          <option value="CLP">CLP</option>
+        </select>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn is-active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a class="btn btn-dark btn-sm" href="https://wa.me/5491158562403" target="_blank" rel="noopener noreferrer" data-i18n="navWa">WhatsApp Directo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="depto-hero">
+      <div class="container">
+        <nav class="depto-breadcrumb" aria-label="Ruta">
+          <a href="/" data-i18n="navBackAll">← Todas las propiedades</a>
+          <span>/</span>
+          <span>Unidad {{ apt.unit_code }} · {{ apt.address }}</span>
+        </nav>
+        <div class="depto-head">
+          <div>
+            <span class="dialog-badge" id="depto-badge">{{ apt.i18n.es.badge }}</span>
+            <h1 id="depto-title">{{ apt.i18n.es.name }}</h1>
+            <p class="depto-subtitle" id="depto-subtitle">{{ apt.i18n.es.subtitle }}</p>
+          </div>
+          <div class="depto-head-price">
+            <div class="unit-price">
+              <span id="depto-base-price">US$ {{ apt.price_per_night }}</span>
+              <small data-i18n="perNightWord">/ noche</small>
+            </div>
+            <div class="unit-clean-note" id="depto-clean-note">+ limpieza US$ {{ apt.cleaning_fee }} (única vez)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="depto-gallery-section">
+      <div class="container">
+        <div class="depto-mosaic">
+          <button type="button" class="depto-photo-main js-open-lightbox" data-idx="0" aria-label="Ampliar foto principal de {{ apt.unit_code }}">
+            <img src="{{ apt.gallery[0] }}" alt="{{ apt.i18n.es.name }} foto principal" fetchpriority="high" width="1200" height="900" />
+          </button>
+          <div class="depto-mosaic-grid">
+            {% for img in apt.gallery[1:5] %}
+            <button type="button" class="depto-photo-tile js-open-lightbox" data-idx="{{ loop.index }}" aria-label="Ver foto {{ loop.index + 1 }}">
+              <img src="{{ img }}" alt="{{ apt.i18n.es.name }} foto {{ loop.index + 1 }}" loading="lazy" width="800" height="600" />
+              {% if loop.last and (apt.gallery | length) > 5 %}
+              <span class="depto-photo-more">Ver las {{ apt.gallery | length }} fotos</span>
+              {% endif %}
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="depto-gallery-strip" aria-label="Todas las fotos de la unidad">
+          {% for img in apt.gallery %}
+          <button type="button" class="depto-strip-btn js-open-lightbox" data-idx="{{ loop.index0 }}" aria-label="Foto {{ loop.index }} de {{ apt.gallery | length }}">
+            <img src="{{ img }}" alt="{{ apt.unit_code }} foto {{ loop.index }}" loading="lazy" width="320" height="240" />
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="container depto-layout">
+      <div>
+        {% if apt.video_url %}
+        <article class="depto-panel" id="video-section">
+          <h2 data-i18n="videoHeading">Recorrido en video</h2>
+          <div class="depto-video-wrap" id="depto-video-container" data-video-url="{{ apt.video_url }}"></div>
+        </article>
+        {% endif %}
+
+        <article class="depto-panel">
+          <h2 data-i18n="descHeading">Descripción completa</h2>
+          <div class="depto-specs-bar">
+            <span class="depto-spec-pill">Hasta {{ apt.guests }} huéspedes</span>
+            <span class="depto-spec-pill">{{ apt.bedrooms }} dormitorio / {{ apt.beds }} cama(s)</span>
+            <span class="depto-spec-pill">{{ apt.bathrooms }} baño(s)</span>
+            <span class="depto-spec-pill">Mín. {{ apt.min_nights }} noche(s)</span>
+            <span class="depto-spec-pill">Check-in {{ apt.check_in_time }} · Check-out {{ apt.check_out_time }}</span>
+          </div>
+          <p class="depto-desc-text" id="depto-desc-full">{{ apt.description_full }}</p>
+          <p class="depto-desc-text" id="depto-details-i18n">{{ apt.i18n.es.details }}</p>
+          <div class="depto-ota-box">
+            <strong>Modo consulta y confirmación directa:</strong> esta ficha sincroniza fechas ocupadas y tarifas en vivo con el Channel Manager de Marcelo (Airbnb, Booking, Despegar y Expedia). Tu consulta se confirma directo con el anfitrión sin comisiones externas (<strong>50%</strong> de seña al confirmar y <strong>50%</strong> en efectivo al llegar).
+          </div>
+        </article>
+
+        <article class="depto-panel">
+          <h2 data-i18n="amenitiesHeading">Comodidades y equipamiento ({{ apt.amenities_full | length }})</h2>
+          <ul class="depto-amenities-grid" id="depto-amenities-list">
+            {% for am in apt.amenities_full %}
+            <li>{{ am }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+
+        <article class="depto-panel">
+          <h2 data-i18n="rulesHeading">Normas, horarios y ubicación</h2>
+          <p class="depto-desc-text"><strong>Dirección:</strong> {{ apt.address }} ({{ apt.neighborhood }}) · CABA, Argentina.</p>
+          <p class="depto-desc-text"><strong>Normas de la casa:</strong> {{ apt.house_rules }}</p>
+          <ul class="landmarks-list">
+            <li><span>3 min</span> <span data-i18n="lm1">Galerías Pacífico & Florida</span></li>
+            <li><span>4 min</span> <span data-i18n="lm2">Obelisco & Teatro Colón</span></li>
+            <li><span>10 min</span> <span data-i18n="lm3">Buquebus & Puerto Madero</span></li>
+            <li><span>15 min</span> <span data-i18n="lm4">Aeroparque (5 km)</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <aside id="calendario-consulta" class="depto-sidebar">
+        <div class="depto-panel">
+          <div class="cal-header">
+            <h3 id="cal-month-title">Cargando calendario...</h3>
+            <div class="cal-nav">
+              <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="Mes anterior">‹</button>
+              <button type="button" id="cal-next" class="cal-nav-btn" aria-label="Mes siguiente">›</button>
+            </div>
+          </div>
+          <div class="cal-legend">
+            <span><span class="cal-dot cal-dot-avail"></span>Disponible</span>
+            <span><span class="cal-dot cal-dot-blocked"></span>Ocupado</span>
+            <span><span class="cal-dot cal-dot-sel"></span>Seleccionado</span>
+          </div>
+          <div id="cal-grid" class="cal-grid" role="grid" aria-label="Calendario de disponibilidad"></div>
+          <p id="cal-status-note" class="cal-status-note">Haz clic en la fecha de entrada (check-in) y luego en la de salida (check-out).</p>
+          <div id="cal-quote-summary" class="cal-quote-summary" hidden></div>
+        </div>
+
+        <form id="depto-inquiry-form" class="inquiry-form" novalidate>
+          <input type="hidden" name="unidad" value="{{ apt.unit_code }}" />
+          <div class="form-row">
+            <div class="field">
+              <label for="check_in" data-i18n="lblCheckIn">Check-in</label>
+              <span id="checkin-hint" class="field-hint">Elegido en calendario o manual</span>
+              <input type="date" id="check_in" name="check_in" required aria-invalid="false" aria-describedby="checkin-hint" data-error="checkin-error" />
+              <div id="checkin-error" class="error-msg"><span role="img" aria-label="Error">⚠</span> Selecciona fecha de entrada.</div>
+            </div>
+            <div class="field">
+              <label for="check_out" data-i18n="lblCheckOut">Check-out</label>
+              <span id="checkout-hint" class="field-hint">Posterior al check-in</span>
+              <input type="date" id="check_out" name="check_out" required aria-invalid="false" aria-describedby="checkout-hint" data-error="checkout-error" />
+              <div id="checkout-error" class="error-msg"><span role="img" aria-label="Error">⚠</span> Selecciona fecha de salida válida.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="huespedes" data-i18n="lblGuests">Huéspedes</label>
+              <span id="huespedes-hint" class="field-hint">Máx. {{ apt.guests }} persona(s)</span>
+              <select id="huespedes" name="huespedes" aria-invalid="false" aria-describedby="huespedes-hint">
+                {% for g in range(1, apt.guests + 1) %}
+                <option value="{{ g }}" {% if g == (2 if apt.guests >= 2 else 1) %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="nombre" data-i18n="lblName">Nombre completo</label>
+              <span id="nombre-hint" class="field-hint">Ej.: Camila López</span>
+              <input type="text" id="nombre" name="nombre" required minlength="2" autocomplete="name" aria-invalid="false" aria-describedby="nombre-hint" data-error="nombre-error" />
+              <div id="nombre-error" class="error-msg"><span role="img" aria-label="Error">⚠</span> Ingresa tu nombre (mín. 2 letras).</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email" data-i18n="lblEmail">Correo electrónico</label>
+              <span id="email-hint" class="field-hint">nombre@correo.com</span>
+              <input type="email" id="email" name="email" required autocomplete="email" aria-invalid="false" aria-describedby="email-hint" data-error="email-error" />
+              <div id="email-error" class="error-msg"><span role="img" aria-label="Error">⚠</span> Ingresa un correo válido.</div>
+            </div>
+            <div class="field">
+              <label for="telefono" data-i18n="lblPhone">WhatsApp / Teléfono</label>
+              <span id="telefono-hint" class="field-hint">+54 9 11...</span>
+              <input type="tel" id="telefono" name="telefono" required minlength="6" autocomplete="tel" aria-invalid="false" aria-describedby="telefono-hint" data-error="telefono-error" />
+              <div id="telefono-error" class="error-msg"><span role="img" aria-label="Error">⚠</span> Ingresa un teléfono válido.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensaje" data-i18n="lblMessage">Mensaje o horario de llegada</label>
+            <span id="mensaje-hint" class="field-hint">Consultas de horario o estadía</span>
+            <textarea id="mensaje" name="mensaje" rows="2" aria-invalid="false" aria-describedby="mensaje-hint"></textarea>
+          </div>
+
+          <button type="submit" id="depto-submit-btn" class="btn btn-gold btn-full" data-i18n="btnSubmit">Enviar consulta directa para {{ apt.unit_code }}</button>
+          <a id="depto-wa-cta" class="btn btn-outline-dark btn-full" href="https://wa.me/5491158562403?text={{ ('Hola Marcelo, te consulto por el departamento ' ~ apt.unit_code ~ ' en Av. Córdoba 875.') | urlencode }}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <p id="depto-form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Alquiler Temporario BA · Marcelo Badaracco</strong>
+        <p>Av. Córdoba 875 · Microcentro / San Nicolás · Buenos Aires, Argentina</p>
+      </div>
+      <div class="footer-links">
+        <a href="/" data-i18n="navBackAll">← Todas las propiedades</a>
+        <a href="https://wa.me/5491158562403" target="_blank" rel="noopener noreferrer">WhatsApp +54 9 11 5856 2403</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="gallery-dialog" class="unit-dialog" closedby="any" aria-labelledby="lightbox-counter">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <div>
+          <span class="dialog-badge">Unidad {{ apt.unit_code }}</span>
+          <h2 id="lightbox-counter">Foto 1 de {{ apt.gallery | length }}</h2>
+        </div>
+        <button type="button" id="lightbox-close" class="dialog-close" aria-label="Cerrar galería">&times;</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="{{ apt.gallery[0] }}" alt="{{ apt.i18n.es.name }}" width="1200" height="900" fetchpriority="low" />
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" id="lightbox-prev" class="btn btn-outline-dark btn-sm">‹ Anterior</button>
+        <button type="button" id="lightbox-next" class="btn btn-gold btn-sm">Siguiente ›</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    window.__APT__ = {{ apt_json | safe }};
+    window.__OPCION_WEB__ = "{{ opcion_web }}";
+  </script>
+  <script src="/static/js/depto.js" defer></script>
+  <script src="https://passportai.app/static/widget/bot-embed.js" data-bot="{{ badi_bot_slug }}" async></script>
+</body>
+</html>

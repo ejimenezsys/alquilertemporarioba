@@ -32,7 +32,15 @@
         "/static/images/real/1a_1.webp",
         "/static/images/real/1a_2.webp",
         "/static/images/real/1a_3.webp",
-        "/static/images/real/1a_4.webp"
+        "/static/images/real/1a_4.webp",
+        "/static/images/real/1a_5.webp",
+        "/static/images/real/1a_6.webp",
+        "/static/images/real/1a_7.webp",
+        "/static/images/real/1a_8.webp",
+        "/static/images/real/1a_9.webp",
+        "/static/images/real/1a_10.webp",
+        "/static/images/real/1a_11.webp",
+        "/static/images/real/1a_12.webp"
       ],
       "guests": 2,
       "bedrooms": 1,
@@ -49,7 +57,12 @@
       "check_in_time": "15:00",
       "check_out_time": "10:00",
       "instant_booking": false,
-      "ota_markup_pct": {"airbnb": 20, "booking": 5, "despegar": 15, "expedia": 30},
+      "ota_markup_pct": {
+        "airbnb": 20,
+        "booking": 5,
+        "despegar": 15,
+        "expedia": 30
+      },
       "i18n": {
         "es": {
           "name": "Apartamento 2 Amb en Microcentro (1A)",
@@ -57,7 +70,16 @@
           "badge": "2 Ambientes · Estadía mín. 1 noche",
           "summary": "Moderno y confortable 2 ambientes en Av. Córdoba 875. A 4 cuadras del Obelisco, 3 de Galerías Pacífico y 4 del Teatro Colón.",
           "details": "Disfruta de la sencillez de este alojamiento tranquilo y céntrico. Kitchenette equipada, lavarropas, secarropas, baño privado, Wi-Fi, Smart TV con cable, aire frío/calor y zona de trabajo. Subte a 2 cuadras y múltiples líneas de colectivo en la puerta.",
-          "amenities": ["2 ambientes separados", "Hasta 2 huéspedes", "1 baño privado", "Lavarropas y secarropas", "Kitchenette equipada", "Aire frío/calor", "Wi-Fi + Zona de trabajo", "Smart TV"]
+          "amenities": [
+            "2 ambientes separados",
+            "Hasta 2 huéspedes",
+            "1 baño privado",
+            "Lavarropas y secarropas",
+            "Kitchenette equipada",
+            "Aire frío/calor",
+            "Wi-Fi + Zona de trabajo",
+            "Smart TV"
+          ]
         },
         "pt": {
           "name": "Apartamento 2 Ambientes Microcentro (1A)",
@@ -65,7 +87,16 @@
           "badge": "2 Ambientes · Mín. 1 noite",
           "summary": "Apartamento de 2 ambientes moderno e confortável na Av. Córdoba 875, a 4 quadras do Obelisco, 3 das Galerías Pacífico e 4 do Teatro Colón.",
           "details": "Ideal para casais ou estadias práticas no coração de Buenos Aires. Cozinha compacta, máquina de lavar e secar, banheiro privativo, Wi-Fi, Smart TV, ar-condicionado quente/frio e espaço de trabalho. Metrô a 2 quadras.",
-          "amenities": ["2 ambientes separados", "Até 2 hóspedes", "1 banheiro privativo", "Lavadora e secadora", "Cozinha equipada", "Ar-condicionado", "Wi-Fi + Espaço trabalho", "Smart TV"]
+          "amenities": [
+            "2 ambientes separados",
+            "Até 2 hóspedes",
+            "1 banheiro privativo",
+            "Lavadora e secadora",
+            "Cozinha equipada",
+            "Ar-condicionado",
+            "Wi-Fi + Espaço trabalho",
+            "Smart TV"
+          ]
         },
         "en": {
           "name": "1-Bedroom Boutique Microcentro (1A)",
@@ -73,9 +104,47 @@
           "badge": "1 Bedroom · 1-night min stay",
           "summary": "Modern and comfortable 1-bedroom apartment on Av. Córdoba 875—4 blocks from the Obelisco, 3 from Galerías Pacífico, and 4 from Teatro Colón.",
           "details": "Enjoy a peaceful central stay with separate living and sleeping quarters, equipped kitchenette, washer & dryer, private bathroom, high-speed Wi-Fi, Smart TV, workspace, and heating/AC just 2 blocks from the subway.",
-          "amenities": ["Separate bedroom + living", "Up to 2 guests", "1 private bath", "Washer & dryer", "Equipped kitchenette", "Heating & AC", "Wi-Fi + Work desk", "Smart TV"]
+          "amenities": [
+            "Separate bedroom + living",
+            "Up to 2 guests",
+            "1 private bath",
+            "Washer & dryer",
+            "Equipped kitchenette",
+            "Heating & AC",
+            "Wi-Fi + Work desk",
+            "Smart TV"
+          ]
         }
-      }
+      },
+      "amenities_full": [
+        "Agua caliente",
+        "Aire acondicionado",
+        "Almohadas y mantas adicionales",
+        "Básicos",
+        "Cafetera",
+        "Calefacción",
+        "Cocina",
+        "Congelador",
+        "Detector de humo",
+        "Detector de monóxido de carbono",
+        "Espacio para guardar ropa",
+        "Heladera",
+        "Lavarropas",
+        "Microondas",
+        "Pava eléctrica",
+        "Perchas",
+        "Persianas o cortinas oscuras",
+        "Ropa de cama",
+        "Secarropas",
+        "TV",
+        "Utensilios básicos de cocina",
+        "Vajilla y cubiertos",
+        "Wifi",
+        "Zona de trabajo"
+      ],
+      "description_full": "Disfruta de la sencillez de este alojamiento tranquilo y céntrico. ¡Viví Buenos Aires desde el corazón de la ciudad! Moderno y confortable 2 ambientes en Av. Córdoba y Suipacha, ideal para disfrutar la ciudad caminando. A 4 cuadras del Obelisco, 3 de Galerías Pacífico y 4 del Teatro Colón. Kitchinette, baño privado, WiFi, Smart TV con cable y aire frío/calor. Excelente conexión: Subte a 2 cuadras y numerosas líneas de colectivo en la puerta. ¡Todo lo que necesitás para una estadía cómoda !",
+      "house_rules": "Consultar normas de convivencia y horarios al confirmar.",
+      "video_url": ""
     },
     {
       "id": "1b",
@@ -89,7 +158,11 @@
         "/static/images/real/1b_1.webp",
         "/static/images/real/1b_2.webp",
         "/static/images/real/1b_3.webp",
-        "/static/images/real/1b_4.webp"
+        "/static/images/real/1b_4.webp",
+        "/static/images/real/1b_5.webp",
+        "/static/images/real/1b_6.webp",
+        "/static/images/real/1b_7.webp",
+        "/static/images/real/1b_8.webp"
       ],
       "guests": 2,
       "bedrooms": 1,
@@ -106,7 +179,12 @@
       "check_in_time": "15:00",
       "check_out_time": "10:00",
       "instant_booking": true,
-      "ota_markup_pct": {"airbnb": 20, "booking": 5, "despegar": 15, "expedia": 30},
+      "ota_markup_pct": {
+        "airbnb": 20,
+        "booking": 5,
+        "despegar": 15,
+        "expedia": 30
+      },
       "i18n": {
         "es": {
           "name": "Monoambiente en Microcentro (1B)",
@@ -114,7 +192,16 @@
           "badge": "Reserva Inmediata · 9,6 Ubicación",
           "summary": "Monoambiente céntrico en Av. Córdoba 875, a 5 km de Aeroparque Jorge Newbery y calificado con 9,6 en ubicación por parejas.",
           "details": "Unidad funcional con cocina equipada con microondas, heladera, baño privado y edificio con ascensor. Confirmación inmediata abonando la seña del 50% online y saldo en efectivo al llegar.",
-          "amenities": ["Reserva inmediata", "Hasta 2 huéspedes", "1 baño privado", "Cocina + microondas", "Aire acondicionado", "Wi-Fi", "Edificio con ascensor", "Puntaje ubicación 9,6"]
+          "amenities": [
+            "Reserva inmediata",
+            "Hasta 2 huéspedes",
+            "1 baño privado",
+            "Cocina + microondas",
+            "Aire acondicionado",
+            "Wi-Fi",
+            "Edificio con ascensor",
+            "Puntaje ubicación 9,6"
+          ]
         },
         "pt": {
           "name": "Estúdio no Microcentro (1B)",
@@ -122,7 +209,16 @@
           "badge": "Reserva Imediata · Nota 9,6",
           "summary": "Estúdio bem localizado na Av. Córdoba 875, a 5 km do Aeroparque Jorge Newbery e avaliado com nota 9,6 em localização por casais.",
           "details": "Unidade prática com cozinha equipada com micro-ondas, geladeira, banheiro privativo e prédio com elevador. Confirmação imediata pagando 50% online e saldo na chegada.",
-          "amenities": ["Reserva imediata", "Até 2 hóspedes", "1 banheiro privativo", "Cozinha + micro-ondas", "Ar-condicionado", "Wi-Fi", "Elevador no prédio", "Nota 9,6 localização"]
+          "amenities": [
+            "Reserva imediata",
+            "Até 2 hóspedes",
+            "1 banheiro privativo",
+            "Cozinha + micro-ondas",
+            "Ar-condicionado",
+            "Wi-Fi",
+            "Elevador no prédio",
+            "Nota 9,6 localização"
+          ]
         },
         "en": {
           "name": "Microcentro Studio (1B)",
@@ -130,9 +226,28 @@
           "badge": "Instant Booking · 9.6 Score",
           "summary": "Central Buenos Aires studio on Av. Córdoba 875, 5 km from Aeroparque Jorge Newbery and rated 9.6 for location by couples.",
           "details": "Practical layout with microwave kitchenette, fridge, private bathroom, and elevator building. Instant confirmation with 50% online deposit and remaining 50% cash on arrival.",
-          "amenities": ["Instant confirmation", "Up to 2 guests", "1 private bath", "Kitchenette + microwave", "Air conditioning", "Wi-Fi", "Elevator building", "9.6 Location score"]
+          "amenities": [
+            "Instant confirmation",
+            "Up to 2 guests",
+            "1 private bath",
+            "Kitchenette + microwave",
+            "Air conditioning",
+            "Wi-Fi",
+            "Elevator building",
+            "9.6 Location score"
+          ]
         }
-      }
+      },
+      "amenities_full": [
+        "Ascensor",
+        "Cocina equipada",
+        "Microondas",
+        "Wifi",
+        "Aire acondicionado"
+      ],
+      "description_full": "Mono ambiente en Microcentro de Buenos Aires (1B) está ubicado en Buenos Aires. Algunas unidades también tienen una cocina equipada con un microondas. El aeropuerto más cercano es el Aeroparque Jorge Newbery, a 5 km del alojamiento. A las parejas les gusta la ubicación (puntaje 9,6).",
+      "house_rules": "Consultar normas de convivencia y horarios al confirmar.",
+      "video_url": ""
     },
     {
       "id": "1c",
@@ -146,7 +261,11 @@
         "/static/images/real/1c_1.webp",
         "/static/images/real/1c_2.webp",
         "/static/images/real/1c_3.webp",
-        "/static/images/real/1c_4.webp"
+        "/static/images/real/1c_4.webp",
+        "/static/images/real/1c_5.webp",
+        "/static/images/real/1c_6.webp",
+        "/static/images/real/1c_7.webp",
+        "/static/images/real/1c_8.webp"
       ],
       "guests": 2,
       "bedrooms": 1,
@@ -163,7 +282,12 @@
       "check_in_time": "15:00",
       "check_out_time": "10:00",
       "instant_booking": true,
-      "ota_markup_pct": {"airbnb": 20, "booking": 5, "despegar": 15, "expedia": 30},
+      "ota_markup_pct": {
+        "airbnb": 20,
+        "booking": 5,
+        "despegar": 15,
+        "expedia": 30
+      },
       "i18n": {
         "es": {
           "name": "Gran Monoambiente en Centro (1C)",
@@ -171,7 +295,16 @@
           "badge": "Doble Baño · Puntaje 9,7",
           "summary": "Gran monoambiente en el corazón de Buenos Aires con vista a la ciudad, living privado, cocina completa y 2 baños con bañera.",
           "details": "Calificado con 9,7 en ubicación. Cuenta con aire acondicionado, calefacción, cocina totalmente equipada, TV, Wi-Fi, ascensor, ropa de cama y 2 baños para máxima comodidad en tu estadía.",
-          "amenities": ["Reserva inmediata", "2 baños con bañera", "Living privado", "Cocina totalmente equipada", "Aire frío/calor", "Wi-Fi + TV", "Ascensor", "Puntaje ubicación 9,7"]
+          "amenities": [
+            "Reserva inmediata",
+            "2 baños con bañera",
+            "Living privado",
+            "Cocina totalmente equipada",
+            "Aire frío/calor",
+            "Wi-Fi + TV",
+            "Ascensor",
+            "Puntaje ubicación 9,7"
+          ]
         },
         "pt": {
           "name": "Amplo Estúdio no Centro (1C)",
@@ -179,7 +312,16 @@
           "badge": "2 Banheiros · Nota 9,7",
           "summary": "Estúdio amplo no coração de Buenos Aires com vista para a cidade, sala privativa, cozinha completa e 2 banheiros com banheira.",
           "details": "Nota 9,7 em localização. Equipado com ar-condicionado, aquecimento, cozinha completa, TV, Wi-Fi, elevador e enxoval completo.",
-          "amenities": ["Reserva imediata", "2 banheiros com banheira", "Sala privativa", "Cozinha completa", "Ar-condicionado", "Wi-Fi + TV", "Elevador", "Nota 9,7 localização"]
+          "amenities": [
+            "Reserva imediata",
+            "2 banheiros com banheira",
+            "Sala privativa",
+            "Cozinha completa",
+            "Ar-condicionado",
+            "Wi-Fi + TV",
+            "Elevador",
+            "Nota 9,7 localização"
+          ]
         },
         "en": {
           "name": "Grand Central Studio (1C)",
@@ -187,9 +329,36 @@
           "badge": "2 Bathrooms · 9.7 Location",
           "summary": "Extra-spacious studio in the heart of Buenos Aires featuring city views, private living room, full kitchen, and 2 bathrooms with bathtub.",
           "details": "Rated 9.7 for location. Includes AC and heating, fully equipped kitchen, TV, Wi-Fi, elevator access, fresh linens, and two bathrooms.",
-          "amenities": ["Instant booking", "2 full baths w/ tub", "Private living area", "Fully equipped kitchen", "Heating & AC", "Wi-Fi + TV", "Elevator", "9.7 Location score"]
+          "amenities": [
+            "Instant booking",
+            "2 full baths w/ tub",
+            "Private living area",
+            "Fully equipped kitchen",
+            "Heating & AC",
+            "Wi-Fi + TV",
+            "Elevator",
+            "9.7 Location score"
+          ]
         }
-      }
+      },
+      "amenities_full": [
+        "Aire acondicionado",
+        "Ascensor",
+        "Bañera",
+        "Básicos",
+        "Calefacción",
+        "Cocina",
+        "Espacio para guardar ropa",
+        "Living privado",
+        "Microondas",
+        "Perchas",
+        "Ropa de cama",
+        "TV",
+        "Wifi"
+      ],
+      "description_full": "Gran monoambiente en centro de Buenos Aires (1C) está ubicado en el corazón de Buenos Aires y ofrece vista a la ciudad. Cocina totalmente equipada, aire acondicionado, 1 dormitorio y 2 baños con bañera y artículos de tocador de cortesía, toallas y ropa de cama. Puntaje ubicación 9,7.",
+      "house_rules": "Consultar normas de convivencia y horarios al confirmar.",
+      "video_url": ""
     },
     {
       "id": "1d",
@@ -203,7 +372,11 @@
         "/static/images/real/1d_1.webp",
         "/static/images/real/1d_2.webp",
         "/static/images/real/1d_3.webp",
-        "/static/images/real/1d_4.webp"
+        "/static/images/real/1d_4.webp",
+        "/static/images/real/1d_5.webp",
+        "/static/images/real/1d_6.webp",
+        "/static/images/real/1d_7.webp",
+        "/static/images/real/1d_8.webp"
       ],
       "guests": 3,
       "bedrooms": 1,
@@ -220,7 +393,12 @@
       "check_in_time": "14:00",
       "check_out_time": "10:00",
       "instant_booking": true,
-      "ota_markup_pct": {"airbnb": 20, "booking": 5, "despegar": 15, "expedia": 30},
+      "ota_markup_pct": {
+        "airbnb": 20,
+        "booking": 5,
+        "despegar": 15,
+        "expedia": 30
+      },
       "i18n": {
         "es": {
           "name": "Departamento Centro Buenos Aires (1D)",
@@ -228,7 +406,16 @@
           "badge": "Hasta 3 pax · Reserva Inmediata",
           "summary": "Confortable departamento para grupos de hasta 3 viajeros en Av. Córdoba 875, con cama doble, sofá cama y cucheta.",
           "details": "A 4 cuadras del Obelisco, 3 de Galerías Pacífico y 4 del Teatro Colón. Baño con bañera y bidet, kitchenette con heladera y microondas, aire frío/calor, Smart TV, Wi-Fi y estadías largas permitidas. (3er huésped +US$10/noche).",
-          "amenities": ["Hasta 3 huéspedes", "Cama doble + sofá cama", "Check-in 14:00 hs", "Baño c/ bañera y bidet", "Kitchenette completa", "Aire frío/calor", "Wi-Fi + Smart TV", "Apto estadías largas"]
+          "amenities": [
+            "Hasta 3 huéspedes",
+            "Cama doble + sofá cama",
+            "Check-in 14:00 hs",
+            "Baño c/ bañera y bidet",
+            "Kitchenette completa",
+            "Aire frío/calor",
+            "Wi-Fi + Smart TV",
+            "Apto estadías largas"
+          ]
         },
         "pt": {
           "name": "Apartamento Centro Buenos Aires (1D)",
@@ -236,7 +423,16 @@
           "badge": "Até 3 hóspedes · Imediata",
           "summary": "Apartamento confortável para até 3 viajantes na Av. Córdoba 875, com cama de casal, sofá-cama e beliche auxiliar.",
           "details": "A 4 quadras do Obelisco e Teatro Colón. Banheiro com banheira e bidê, cozinha equipada, ar-condicionado, Smart TV e Wi-Fi. (3º hóspede +US$10/noite).",
-          "amenities": ["Até 3 hóspedes", "Casal + sofá-cama", "Check-in 14:00", "Banheira e bidê", "Cozinha equipada", "Ar-condicionado", "Wi-Fi + Smart TV", "Estadias longas"]
+          "amenities": [
+            "Até 3 hóspedes",
+            "Casal + sofá-cama",
+            "Check-in 14:00",
+            "Banheira e bidê",
+            "Cozinha equipada",
+            "Ar-condicionado",
+            "Wi-Fi + Smart TV",
+            "Estadias longas"
+          ]
         },
         "en": {
           "name": "Downtown Buenos Aires Suite (1D)",
@@ -244,9 +440,47 @@
           "badge": "Up to 3 guests · Instant Book",
           "summary": "Comfortable central unit for up to 3 guests on Av. Córdoba 875 featuring a double bed plus sofa bed and bunk setup.",
           "details": "Walk to the Obelisco (4 blocks), Galerías Pacífico (3), and Teatro Colón (4). Includes tub & bidet, fridge, microwave, AC/heating, Smart TV, Wi-Fi, and long-stay discounts/support. (3rd guest +US$10/night).",
-          "amenities": ["Up to 3 guests", "Double + sofa bed", "2:00 PM Check-in", "Bathtub & bidet", "Kitchenette + fridge", "Heating & AC", "Wi-Fi + Smart TV", "Long stays welcome"]
+          "amenities": [
+            "Up to 3 guests",
+            "Double + sofa bed",
+            "2:00 PM Check-in",
+            "Bathtub & bidet",
+            "Kitchenette + fridge",
+            "Heating & AC",
+            "Wi-Fi + Smart TV",
+            "Long stays welcome"
+          ]
         }
-      }
+      },
+      "amenities_full": [
+        "Agua caliente",
+        "Aire acondicionado",
+        "Básicos",
+        "Calefacción",
+        "Cocina",
+        "TV",
+        "Wifi",
+        "Bañera",
+        "Bidé",
+        "Almohadas y mantas adicionales",
+        "Espacio para guardar ropa",
+        "Perchas",
+        "Persianas o cortinas oscuras",
+        "Ropa de cama",
+        "Congelador",
+        "Heladera",
+        "Kitchenette",
+        "Microondas",
+        "Utensilios básicos de cocina",
+        "Entrada independiente",
+        "Lavandería cercana",
+        "Ascensor",
+        "Estacionamiento pago cercano",
+        "Disponible para estadías largas"
+      ],
+      "description_full": "¡Viví Buenos Aires desde el corazón de la ciudad! Moderno y confortable departamento en Av. Córdoba y Suipacha, ideal para disfrutar la ciudad caminando. A 4 cuadras del Obelisco, 3 de Galerías Pacífico y 4 del Teatro Colón. Kitchinette, baño privado, WiFi, Smart TV y aire frío/calor. Subte a 2 cuadras.",
+      "house_rules": "No fumar · No se permiten mascotas · Sin ruidos molestos de 22 a 8 hs",
+      "video_url": ""
     },
     {
       "id": "1e",
@@ -260,7 +494,11 @@
         "/static/images/real/1e_1.webp",
         "/static/images/real/1e_2.webp",
         "/static/images/real/1e_3.webp",
-        "/static/images/real/1e_4.webp"
+        "/static/images/real/1e_4.webp",
+        "/static/images/real/1e_5.webp",
+        "/static/images/real/1e_6.webp",
+        "/static/images/real/1e_7.webp",
+        "/static/images/real/1e_8.webp"
       ],
       "guests": 2,
       "bedrooms": 1,
@@ -277,7 +515,12 @@
       "check_in_time": "15:00",
       "check_out_time": "10:00",
       "instant_booking": false,
-      "ota_markup_pct": {"airbnb": 20, "booking": 5, "despegar": 15, "expedia": 30},
+      "ota_markup_pct": {
+        "airbnb": 20,
+        "booking": 5,
+        "despegar": 15,
+        "expedia": 30
+      },
       "i18n": {
         "es": {
           "name": "Loft Moderno en Microcentro (1E)",
@@ -285,7 +528,16 @@
           "badge": "Descuento Semanal/Mensual",
           "summary": "Monoambiente muy luminoso en primer piso en San Nicolás, diseñado especialmente para turistas y trabajadores remotos.",
           "details": "Cama matrimonial, espacio de living, mesa para trabajar o comer, baño modernizado con bidet, kitchenette con cafetera, pava eléctrica y microondas, y opción de dejar equipaje. Incluye 5% dto. semanal y 10% mensual.",
-          "amenities": ["Hasta 2 huéspedes", "-5% semanal / -10% mensual", "Mesa y zona de trabajo", "Cafetera + pava eléctrica", "Baño modernizado", "Aire frío/calor", "Se permite dejar equipaje", "Wi-Fi + Smart TV"]
+          "amenities": [
+            "Hasta 2 huéspedes",
+            "-5% semanal / -10% mensual",
+            "Mesa y zona de trabajo",
+            "Cafetera + pava eléctrica",
+            "Baño modernizado",
+            "Aire frío/calor",
+            "Se permite dejar equipaje",
+            "Wi-Fi + Smart TV"
+          ]
         },
         "pt": {
           "name": "Loft Moderno no Microcentro (1E)",
@@ -293,7 +545,16 @@
           "badge": "Desconto Semanal/Mensal",
           "summary": "Estúdio muito iluminado no primeiro andar em San Nicolás, ideal para turistas e profissionais em trabalho remoto.",
           "details": "Cama de casal, sala de estar, mesa para trabalhar ou jantar, banheiro moderno, cozinha com cafeteira, chaleira elétrica e micro-ondas. Descontos de 5% semanal e 10% mensal.",
-          "amenities": ["Até 2 hóspedes", "-5% semanal / -10% mensal", "Mesa de trabalho", "Cafeteira + chaleira", "Banheiro moderno", "Ar-condicionado", "Guarda-volumes permitido", "Wi-Fi + Smart TV"]
+          "amenities": [
+            "Até 2 hóspedes",
+            "-5% semanal / -10% mensal",
+            "Mesa de trabalho",
+            "Cafeteira + chaleira",
+            "Banheiro moderno",
+            "Ar-condicionado",
+            "Guarda-volumes permitido",
+            "Wi-Fi + Smart TV"
+          ]
         },
         "en": {
           "name": "Modern Downtown Loft (1E)",
@@ -301,9 +562,47 @@
           "badge": "Weekly & Monthly Savings",
           "summary": "Sun-filled 1st-floor loft studio in San Nicolás tailored for city travelers and digital nomads.",
           "details": "Double bed, lounge corner, dedicated dining/work desk, updated bath, kitchenette with coffee maker, electric kettle & microwave, plus luggage drop-off allowed. Automatic 5% weekly & 10% monthly discounts.",
-          "amenities": ["Up to 2 guests", "5% weekly / 10% monthly off", "Work desk & dining table", "Coffee maker & kettle", "Modernized bathroom", "Heating & AC", "Luggage drop-off OK", "Wi-Fi + TV"]
+          "amenities": [
+            "Up to 2 guests",
+            "5% weekly / 10% monthly off",
+            "Work desk & dining table",
+            "Coffee maker & kettle",
+            "Modernized bathroom",
+            "Heating & AC",
+            "Luggage drop-off OK",
+            "Wi-Fi + TV"
+          ]
         }
-      }
+      },
+      "amenities_full": [
+        "Agua caliente",
+        "Aire acondicionado",
+        "TV",
+        "Wifi",
+        "Calefacción",
+        "Cocina",
+        "Bidé",
+        "Espacio para guardar ropa",
+        "Perchas",
+        "Persianas o cortinas oscuras",
+        "Ropa de cama",
+        "Zona de trabajo",
+        "Cafetera",
+        "Congelador",
+        "Heladera",
+        "Kitchenette",
+        "Mesa de comedor",
+        "Microondas",
+        "Pava eléctrica",
+        "Utensilios básicos de cocina",
+        "Vajilla y cubiertos",
+        "Ascensor",
+        "Se permite dejar el equipaje",
+        "Disponible para estadías largas"
+      ],
+      "description_full": "Departamento perfecto para turistas y trabajadores nómades en primer piso. Muy luminoso durante todo el día, ambiente amueblado con cama matrimonial, espacio de living y mesa para trabajar o comer. Baño y kitchinette modernizados y equipados.",
+      "house_rules": "Consultar normas de convivencia y horarios al confirmar.",
+      "video_url": ""
     },
     {
       "id": "2d",
@@ -317,7 +616,11 @@
         "/static/images/real/2d_1.webp",
         "/static/images/real/2d_2.webp",
         "/static/images/real/2d_3.webp",
-        "/static/images/real/2d_4.webp"
+        "/static/images/real/2d_4.webp",
+        "/static/images/real/2d_5.webp",
+        "/static/images/real/2d_6.webp",
+        "/static/images/real/2d_7.webp",
+        "/static/images/real/2d_8.webp"
       ],
       "guests": 2,
       "bedrooms": 1,
@@ -334,7 +637,12 @@
       "check_in_time": "15:00",
       "check_out_time": "10:00",
       "instant_booking": true,
-      "ota_markup_pct": {"airbnb": 20, "booking": 5, "despegar": 15, "expedia": 30},
+      "ota_markup_pct": {
+        "airbnb": 20,
+        "booking": 5,
+        "despegar": 15,
+        "expedia": 30
+      },
       "i18n": {
         "es": {
           "name": "Monoambiente Grande Microcentro (2D)",
@@ -342,7 +650,16 @@
           "badge": "Cerca Buquebus · Inmediata",
           "summary": "Amplio monoambiente en segundo piso a pasos de Buquebus y Puerto Madero, muy elegido por huéspedes recurrentes.",
           "details": "Equipado con living privado, mesa de comedor, zona de trabajo, cocina con heladera, microondas y cafetera, TV cable, Wi-Fi y baño completo con bañera. Seña del 50% y saldo al llegar.",
-          "amenities": ["Reserva inmediata", "Hasta 2 huéspedes", "Living privado + comedor", "Cocina + cafetera", "Baño con bañera", "Zona de trabajo", "Ascensor", "Cerca de Buquebus"]
+          "amenities": [
+            "Reserva inmediata",
+            "Hasta 2 huéspedes",
+            "Living privado + comedor",
+            "Cocina + cafetera",
+            "Baño con bañera",
+            "Zona de trabajo",
+            "Ascensor",
+            "Cerca de Buquebus"
+          ]
         },
         "pt": {
           "name": "Estúdio Amplo Microcentro (2D)",
@@ -350,7 +667,16 @@
           "badge": "Perto Buquebus · Imediata",
           "summary": "Estúdio espaçoso no 2º andar próximo ao Buquebus e Puerto Madero, favorito de hóspedes recorrentes.",
           "details": "Sala privativa, mesa de jantar, espaço de trabalho, cozinha com geladeira, micro-ondas e cafeteira, TV e banheiro com banheira. Reserva direta com 50% de sinal.",
-          "amenities": ["Reserva imediata", "Até 2 hóspedes", "Sala + mesa jantar", "Cozinha + cafeteira", "Banheiro com banheira", "Espaço home office", "Elevador", "Perto do Buquebus"]
+          "amenities": [
+            "Reserva imediata",
+            "Até 2 hóspedes",
+            "Sala + mesa jantar",
+            "Cozinha + cafeteira",
+            "Banheiro com banheira",
+            "Espaço home office",
+            "Elevador",
+            "Perto do Buquebus"
+          ]
         },
         "en": {
           "name": "Spacious Microcentro Studio (2D)",
@@ -358,9 +684,37 @@
           "badge": "Near Buquebus · Instant Book",
           "summary": "Large 2nd-floor studio close to the Buquebus terminal and Puerto Madero—a top pick for repeat Buenos Aires guests.",
           "details": "Includes private sitting area, dining table, work desk, kitchen with fridge, microwave & coffee maker, cable TV, Wi-Fi, and full bath with tub. 50% online deposit, 50% on arrival.",
-          "amenities": ["Instant booking", "Up to 2 guests", "Living & dining area", "Kitchen + coffee maker", "Full bath w/ tub", "Work desk", "Elevator building", "Walk to Buquebus"]
+          "amenities": [
+            "Instant booking",
+            "Up to 2 guests",
+            "Living & dining area",
+            "Kitchen + coffee maker",
+            "Full bath w/ tub",
+            "Work desk",
+            "Elevator building",
+            "Walk to Buquebus"
+          ]
         }
-      }
+      },
+      "amenities_full": [
+        "Aire acondicionado",
+        "Ascensor",
+        "Bañera",
+        "Cafetera",
+        "Calefacción",
+        "Cocina",
+        "Heladera",
+        "Living privado",
+        "Mesa de comedor",
+        "Microondas",
+        "Ropa de cama",
+        "TV",
+        "Wifi",
+        "Zona de trabajo"
+      ],
+      "description_full": "Monoambiente en Microcentro de Bs As (2D) con TV de pantalla plana con cable, cocina equipada con heladera y microondas, 1 baño con bañera, toallas y ropa de cama. A 5 km de Aeroparque Jorge Newbery y cerca de Buquebus. Puntaje ubicación 9,6.",
+      "house_rules": "Consultar normas de convivencia y horarios al confirmar.",
+      "video_url": ""
     }
   ]
 }

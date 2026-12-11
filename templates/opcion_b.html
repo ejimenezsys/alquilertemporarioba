@@ -26,8 +26,7 @@
       <nav class="main-nav" aria-label="Navegación principal">
         <a href="#propiedades" data-i18n="navUnits">Propiedades</a>
         <a href="#ubicacion" data-i18n="navLocation">Ubicación</a>
-        <a href="#consulta" data-i18n="navBook">Reservar directo</a>
-        <a href="/opcionA" data-i18n="navAltB">Ver Opción A</a>
+        <a href="#consulta" data-i18n="navBook">Consultar disponibilidad</a>
       </nav>
       <div class="header-actions">
         <select id="currency-select" class="currency-select" aria-label="Moneda">
@@ -116,17 +115,18 @@
         <div class="units-grid">
           {% for apt in catalog.apartments %}
           <article class="unit-card" data-unit-id="{{ apt.id }}">
-            <div class="unit-media">
+            <a href="/depto/{{ apt.id }}" class="unit-media" aria-label="Ver ficha completa de {{ apt.i18n.es.name }}">
               <img src="{{ apt.image }}" alt="{{ apt.i18n.es.name }}" loading="lazy" width="1200" height="900" />
               <span class="unit-badge" data-unit-field="badge">{{ apt.i18n.es.badge }}</span>
-            </div>
+            </a>
             <div class="unit-body">
-              <h3 data-unit-field="name">{{ apt.i18n.es.name }}</h3>
+              <h3><a href="/depto/{{ apt.id }}" class="unit-title-link" data-unit-field="name">{{ apt.i18n.es.name }}</a></h3>
               <p class="unit-subtitle" data-unit-field="subtitle">{{ apt.i18n.es.subtitle }}</p>
               <p class="unit-summary" data-unit-field="summary">{{ apt.i18n.es.summary }}</p>
               <ul class="unit-specs">
                 <li><strong>{{ apt.guests }}</strong> <span data-i18n="specGuests">huéspedes</span></li>
                 <li><strong>{{ apt.bathrooms }}</strong> <span data-i18n="specBaths">baño(s)</span></li>
+                <li><strong>{{ apt.gallery | length }} fotos</strong></li>
                 <li><strong>Check-in {{ apt.check_in_time }}</strong></li>
               </ul>
               <div class="unit-price-row">
@@ -138,8 +138,8 @@
               </div>
               <div class="unit-quote-box" data-quote-box="true"></div>
               <div class="unit-actions">
-                <button type="button" class="btn btn-outline-dark btn-sm js-open-unit" data-unit-id="{{ apt.id }}" data-i18n="btnDetails">Ver fotos y detalle</button>
-                <a href="#consulta" class="btn btn-gold btn-sm js-select-unit" data-unit-code="{{ apt.unit_code }}" data-i18n="btnQuote">Consultar / Reservar</a>
+                <a href="/depto/{{ apt.id }}" class="btn btn-outline-dark btn-sm" data-i18n="btnDetails">Ver fotos y calendario</a>
+                <a href="#consulta" class="btn btn-gold btn-sm js-select-unit" data-unit-code="{{ apt.unit_code }}" data-i18n="btnQuote">Consultar fechas</a>
               </div>
             </div>
           </article>
@@ -266,8 +266,9 @@
         <p>Av. Córdoba 875 · Microcentro / San Nicolás · Buenos Aires, Argentina</p>
       </div>
       <div class="footer-links">
-        <a href="/opcionA">Ver Opción A (Clásica Oscura)</a>
-        <a href="/opcionB">Opción B (Boutique Editorial)</a>
+        <a href="#propiedades" data-i18n="navUnits">Propiedades</a>
+        <a href="#ubicacion" data-i18n="navLocation">Ubicación</a>
+        <a href="#consulta" data-i18n="navBook">Consultar disponibilidad</a>
         <a href="https://wa.me/5491158562403" target="_blank" rel="noopener noreferrer">WhatsApp +54 9 11 5856 2403</a>
       </div>
     </div>

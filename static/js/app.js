@@ -40,8 +40,8 @@
       cleaningWord: "+ US$50 limpieza",
       specGuests: "huéspedes",
       specBaths: "baño(s)",
-      btnDetails: "Ver fotos y detalle",
-      btnQuote: "Consultar / Reservar",
+      btnDetails: "Ver fotos y calendario",
+      btnQuote: "Consultar fechas",
       btnClose: "Cerrar",
       locKicker: "Ubicación estratégica",
       locTitle: "Avenida Córdoba 875: caminás a todo Buenos Aires",
@@ -114,8 +114,8 @@
       cleaningWord: "+ US$50 limpeza",
       specGuests: "hóspedes",
       specBaths: "banheiro(s)",
-      btnDetails: "Ver fotos e detalhes",
-      btnQuote: "Consultar / Reservar",
+      btnDetails: "Ver fotos e calendário",
+      btnQuote: "Consultar datas",
       btnClose: "Fechar",
       locKicker: "Localização estratégica",
       locTitle: "Avenida Córdoba 875: caminhe por Buenos Aires",
@@ -188,8 +188,8 @@
       cleaningWord: "+ US$50 cleaning",
       specGuests: "guests",
       specBaths: "bath(s)",
-      btnDetails: "Photos & details",
-      btnQuote: "Inquire / Book",
+      btnDetails: "Photos & calendar",
+      btnQuote: "Check dates",
       btnClose: "Close",
       locKicker: "Prime Downtown Address",
       locTitle: "Avenida Córdoba 875: walk across Buenos Aires",
@@ -590,5 +590,25 @@
     });
   }
 
+  async function syncLiveBaseRates() {
+    try {
+      const r = await fetch("/api/tarifas-live");
+      if (!r.ok) return;
+      const data = await r.json();
+      const prices = data && data.prices ? data.prices : null;
+      if (!prices) return;
+      let changed = false;
+      apartments.forEach((apt) => {
+        const live = Number(prices[apt.unit_code]);
+        if (live > 0 && live !== Number(apt.price_per_night)) {
+          apt.price_per_night = live;
+          changed = true;
+        }
+      });
+      if (changed) refreshPrices();
+    } catch (_) {}
+  }
+
   refreshPrices();
+  syncLiveBaseRates();
 })();

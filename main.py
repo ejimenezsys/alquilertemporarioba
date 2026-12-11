@@ -1,9 +1,11 @@
+import asyncio
 import hashlib
 import hmac
 import json
 import logging
 import os
 import sqlite3
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
@@ -252,6 +254,101 @@ async def upsert_ghl_contact(data: InquiryPayload) -> Optional[str]:
         return cid
 
 
+CALENDAR_CACHE_TTL = 300
+_CALENDAR_CACHE: dict[str, tuple[float, str, dict]] = {}
+
+
+def _find_apartment(catalog: dict, unit_id: str) -> Optional[dict]:
+    key = (unit_id or "").strip().lower()
+    for apt in catalog.get("apartments", []):
+        if (apt.get("id") or "").lower() == key or (apt.get("unit_code") or "").lower() == key:
+            return apt
+    return None
+
+
+def _build_local_calendar(apt: dict, days: int = 120) -> dict:
+    today = date.today()
+    base = float(apt.get("price_per_night", 25))
+    wknd = float(apt.get("weekend_price", base))
+    min_n = int(apt.get("min_nights", 1))
+    entries = []
+    for i in range(days):
+        cur = today + timedelta(days=i)
+        entries.append(
+            {
+                "fecha": cur.isoformat(),
+                "disponible": True,
+                "motivo": None,
+                "precio": wknd if cur.weekday() in (4, 5) else base,
+                "estadia_minima": min_n,
+            }
+        )
+    return {
+        "unit_code": apt.get("unit_code") or apt.get("id", ""),
+        "alojando_id": apt.get("alojando_id"),
+        "moneda": "USD",
+        "days": entries,
+    }
+
+
+async def fetch_alojando_calendar(apt: dict, days: int = 120) -> tuple[str, dict]:
+    aloj_id = apt.get("alojando_id") or ""
+    unit_code = apt.get("unit_code") or apt.get("id", "")
+    cache_key = f"{unit_code}:{days}"
+    now = time.monotonic()
+    cached = _CALENDAR_CACHE.get(cache_key)
+    if cached and (now - cached[0]) < CALENDAR_CACHE_TTL:
+        return cached[1], cached[2]
+
+    fallback = _build_local_calendar(apt, days=days)
+    if not ALOJANDO_API_KEY or not aloj_id:
+        return "local_rates", fallback
+
+    today = date.today()
+    desde = today.isoformat()
+    hasta = (today + timedelta(days=max(days - 1, 1))).isoformat()
+    try:
+        async with httpx.AsyncClient(timeout=12.0) as client:
+            resp = await client.get(
+                f"https://alojando.app/api/v1/alojamientos/{aloj_id}/calendario",
+                params={"desde": desde, "hasta": hasta},
+                headers={"Authorization": f"Bearer {ALOJANDO_API_KEY}", "Accept": "application/json"},
+            )
+        if resp.status_code == 200:
+            raw = resp.json()
+            raw_days = raw.get("datos") if isinstance(raw, dict) else None
+            if isinstance(raw_days, list) and raw_days:
+                norm_days = []
+                for item in raw_days:
+                    motivo = item.get("motivo_no_disponible")
+                    if not motivo and item.get("bloqueada"):
+                        motivo = "bloqueo_manual"
+                    precio_val = item.get("precio")
+                    if precio_val is None:
+                        precio_val = float(apt.get("price_per_night", 25))
+                    norm_days.append(
+                        {
+                            "fecha": item.get("fecha"),
+                            "disponible": bool(item.get("disponible", True)) and not bool(item.get("bloqueada", False)),
+                            "motivo": motivo,
+                            "precio": round(float(precio_val), 2),
+                            "estadia_minima": int(item.get("estadia_minima") or apt.get("min_nights", 1)),
+                        }
+                    )
+                payload = {
+                    "unit_code": unit_code,
+                    "alojando_id": aloj_id,
+                    "moneda": raw.get("moneda", "USD"),
+                    "days": norm_days,
+                }
+                _CALENDAR_CACHE[cache_key] = (now, "alojando_live_api", payload)
+                return "alojando_live_api", payload
+    except Exception as exc:
+        logger.warning("Alojando calendar fallback for %s: %s", unit_code, exc)
+
+    return "local_rates", fallback
+
+
 def _render_template(request: Request, template_name: str, opcion_label: str):
     catalog = load_catalog()
     return templates.TemplateResponse(
@@ -269,8 +366,8 @@ def _render_template(request: Request, template_name: str, opcion_label: str):
 
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
-    # Default live HOME renders Opcion A (faithful recreation of his previous site on our servers)
-    return _render_template(request, "opcion_a.html", "opcionA")
+    # Official live HOME selected by Marcelo: Option B (Editorial Boutique)
+    return _render_template(request, "opcion_b.html", "opcionB")
 
 
 @app.get("/opcionA", response_class=HTMLResponse)
@@ -283,6 +380,55 @@ async def opcion_a(request: Request):
 @app.get("/opcionb", response_class=HTMLResponse)
 async def opcion_b(request: Request):
     return _render_template(request, "opcion_b.html", "opcionB")
+
+
+@app.get("/depto/{unit_id}", response_class=HTMLResponse)
+async def unit_detail(request: Request, unit_id: str):
+    catalog = load_catalog()
+    apt = _find_apartment(catalog, unit_id)
+    if not apt:
+        raise HTTPException(status_code=404, detail="Departamento no encontrado.")
+    return templates.TemplateResponse(
+        request=request,
+        name="depto.html",
+        context={
+            "catalog": catalog,
+            "apt": apt,
+            "apt_json": json.dumps(apt, ensure_ascii=False),
+            "badi_bot_slug": BADI_BOT_SLUG,
+            "opcion_web": f"depto_{apt['id']}",
+            "alojando_api_configured": bool(ALOJANDO_API_KEY),
+        },
+    )
+
+
+@app.get("/api/calendario/{unit_id}")
+async def get_unit_calendar(unit_id: str, days: int = Query(default=120, ge=14, le=180)):
+    catalog = load_catalog()
+    apt = _find_apartment(catalog, unit_id)
+    if not apt:
+        raise HTTPException(status_code=404, detail="Departamento no encontrado.")
+    mode, data = await fetch_alojando_calendar(apt, days=days)
+    return JSONResponse({"ok": True, "mode": mode, **data})
+
+
+@app.get("/api/tarifas-live")
+async def get_live_rates():
+    catalog = load_catalog()
+    apartments = catalog.get("apartments", [])
+    results = await asyncio.gather(*(fetch_alojando_calendar(apt, days=45) for apt in apartments))
+    prices = {}
+    modes = set()
+    for apt, (mode, cal) in zip(apartments, results):
+        modes.add(mode)
+        code = apt.get("unit_code") or apt.get("id", "")
+        avail_prices = [d["precio"] for d in cal.get("days", []) if d.get("disponible") and d.get("precio")]
+        if avail_prices:
+            prices[code] = round(min(avail_prices), 2)
+        else:
+            prices[code] = float(apt.get("price_per_night", 25))
+    overall_mode = "alojando_live_api" if "alojando_live_api" in modes else "local_rates"
+    return JSONResponse({"ok": True, "mode": overall_mode, "prices": prices})
 
 
 @app.get("/health")
@@ -311,55 +457,54 @@ async def check_availability(
         raise HTTPException(status_code=422, detail="La fecha de check-out debe ser posterior al check-in.")
 
     catalog = load_catalog()
-    results = []
     mode = "alojando_live_api" if ALOJANDO_API_KEY else "local_rates"
 
+    async def _quote_unit(client: httpx.AsyncClient, apt: dict) -> dict:
+        unit_code = apt.get("unit_code") or apt.get("code") or apt.get("id", "")
+        local_q = calculate_local_quote(apt, check_in, check_out, huespedes)
+        live_data = None
+        available = local_q["fits_capacity"] and local_q["meets_min_nights"]
+
+        if ALOJANDO_API_KEY and apt.get("alojando_id"):
+            try:
+                url = f"https://alojando.app/api/v1/alojamientos/{apt['alojando_id']}/cotizacion"
+                resp = await client.get(
+                    url,
+                    params={"check_in": check_in, "check_out": check_out, "huespedes": huespedes},
+                    headers={"Authorization": f"Bearer {ALOJANDO_API_KEY}", "Accept": "application/json"},
+                )
+                if resp.status_code == 200:
+                    live_data = resp.json()
+                    if isinstance(live_data, dict):
+                        live_disp = live_data.get("disponible")
+                        if live_disp is not None:
+                            available = (
+                                bool(live_disp)
+                                and bool(live_data.get("cumple_estadia_minima", local_q["meets_min_nights"]))
+                                and not bool(live_data.get("supera_huespedes_max", not local_q["fits_capacity"]))
+                            )
+                        imp = live_data.get("importe")
+                        if isinstance(imp, dict) and imp.get("total") is not None:
+                            total_live = round(float(imp["total"]), 2)
+                            sena_live = round(total_live * 0.5, 2)
+                            local_q["total_usd"] = total_live
+                            local_q["sena_50_usd"] = sena_live
+                            local_q["saldo_llegada_50_usd"] = round(total_live - sena_live, 2)
+            except Exception as exc:
+                logger.warning("Alojando API fallback for %s: %s", unit_code, exc)
+
+        return {
+            "id": apt["id"],
+            "unit_code": unit_code,
+            "alojando_id": apt.get("alojando_id"),
+            "available": available,
+            "instant_booking": bool(apt.get("instant_booking")),
+            "quote": local_q,
+            "alojando_live": live_data,
+        }
+
     async with httpx.AsyncClient(timeout=12.0) as client:
-        for apt in catalog["apartments"]:
-            unit_code = apt.get("unit_code") or apt.get("code") or apt.get("id", "")
-            local_q = calculate_local_quote(apt, check_in, check_out, huespedes)
-            live_data = None
-            available = local_q["fits_capacity"] and local_q["meets_min_nights"]
-
-            if ALOJANDO_API_KEY and apt.get("alojando_id"):
-                try:
-                    url = f"https://alojando.app/api/v1/alojamientos/{apt['alojando_id']}/cotizacion"
-                    resp = await client.get(
-                        url,
-                        params={"check_in": check_in, "check_out": check_out, "huespedes": huespedes},
-                        headers={"Authorization": f"Bearer {ALOJANDO_API_KEY}", "Accept": "application/json"},
-                    )
-                    if resp.status_code == 200:
-                        live_data = resp.json()
-                        if isinstance(live_data, dict):
-                            live_disp = live_data.get("disponible")
-                            if live_disp is not None:
-                                available = (
-                                    bool(live_disp)
-                                    and bool(live_data.get("cumple_estadia_minima", local_q["meets_min_nights"]))
-                                    and not bool(live_data.get("supera_huespedes_max", not local_q["fits_capacity"]))
-                                )
-                            imp = live_data.get("importe")
-                            if isinstance(imp, dict) and imp.get("total") is not None:
-                                total_live = round(float(imp["total"]), 2)
-                                sena_live = round(total_live * 0.5, 2)
-                                local_q["total_usd"] = total_live
-                                local_q["sena_50_usd"] = sena_live
-                                local_q["saldo_llegada_50_usd"] = round(total_live - sena_live, 2)
-                except Exception as exc:
-                    logger.warning("Alojando API fallback for %s: %s", unit_code, exc)
-
-            results.append(
-                {
-                    "id": apt["id"],
-                    "unit_code": unit_code,
-                    "alojando_id": apt.get("alojando_id"),
-                    "available": available,
-                    "instant_booking": bool(apt.get("instant_booking")),
-                    "quote": local_q,
-                    "alojando_live": live_data,
-                }
-            )
+        results = list(await asyncio.gather(*(_quote_unit(client, apt) for apt in catalog["apartments"])))
 
     return JSONResponse(
         {
