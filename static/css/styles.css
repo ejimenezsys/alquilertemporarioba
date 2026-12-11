@@ -579,6 +579,7 @@ img { max-width: 100%; display: block; }
 }
 
 .cinema-track {
+  position: relative;
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;

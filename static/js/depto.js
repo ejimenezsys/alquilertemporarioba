@@ -196,6 +196,8 @@
   const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   let activeSlideIdx = 0;
   let lastAnnouncedIdx = 0;
+  let pendingSlideIdx = null;
+  let pendingClearTimer = 0;
   let tourTimer = null;
   let isTouring = false;
   let scrollRaf = 0;
@@ -208,18 +210,18 @@
     return String(n).padStart(2, "0");
   }
 
-  function centerThumbInStrip(stripEl, thumbEl) {
+  function centerThumbInStrip(stripEl, thumbEl, smoothScroll = true) {
     if (!stripEl || !thumbEl) return;
     const targetLeft = thumbEl.offsetLeft - (stripEl.clientWidth - thumbEl.offsetWidth) / 2;
     const maxScroll = Math.max(0, stripEl.scrollWidth - stripEl.clientWidth);
     const clamped = Math.max(0, Math.min(maxScroll, targetLeft));
     stripEl.scrollTo({
       left: clamped,
-      behavior: prefersReducedMotion?.matches ? "auto" : "smooth"
+      behavior: smoothScroll && !prefersReducedMotion?.matches ? "smooth" : "auto"
     });
   }
 
-  function syncCinemaUi(idx, { scrollDock = true } = {}) {
+  function syncCinemaUi(idx, { scrollDock = true, smoothDock = true } = {}) {
     activeSlideIdx = ((idx % totalPhotos) + totalPhotos) % totalPhotos;
     if (cinemaCounter) {
       cinemaCounter.textContent = `${pad2(activeSlideIdx + 1)} / ${pad2(totalPhotos)}`;
@@ -231,7 +233,7 @@
     cinemaThumbs.forEach((b, i) => {
       if (i === activeSlideIdx) {
         b.setAttribute("aria-current", "true");
-        if (scrollDock) centerThumbInStrip(cinemaDock, b);
+        if (scrollDock) centerThumbInStrip(cinemaDock, b, smoothDock);
       } else {
         b.removeAttribute("aria-current");
       }
@@ -246,12 +248,25 @@
 
   function goToSlide(idx, { smooth = true } = {}) {
     const targetIdx = ((idx % totalPhotos) + totalPhotos) % totalPhotos;
-    syncCinemaUi(targetIdx, { scrollDock: true });
     const targetSlide = cinemaSlides[targetIdx];
+    const targetLeft = targetSlide ? targetSlide.offsetLeft : 0;
+    const useSmooth = smooth && !prefersReducedMotion?.matches;
+
+    clearTimeout(pendingClearTimer);
+    if (cinemaTrack && useSmooth && Math.abs(targetLeft - cinemaTrack.scrollLeft) > 2) {
+      pendingSlideIdx = targetIdx;
+      pendingClearTimer = setTimeout(() => {
+        pendingSlideIdx = null;
+      }, 750);
+    } else {
+      pendingSlideIdx = null;
+    }
+
+    // Use instant dock centering during smooth track transitions so dual smooth scrolls never race in Chromium
+    syncCinemaUi(targetIdx, { scrollDock: true, smoothDock: !useSmooth });
     if (cinemaTrack && targetSlide) {
-      const useSmooth = smooth && !prefersReducedMotion?.matches;
       cinemaTrack.scrollTo({
-        left: targetSlide.offsetLeft,
+        left: targetLeft,
         behavior: useSmooth ? "smooth" : "auto"
       });
     }
@@ -339,21 +354,34 @@
       if (scrollRaf) return;
       scrollRaf = requestAnimationFrame(() => {
         scrollRaf = 0;
+        if (pendingSlideIdx !== null) {
+          const targetX = cinemaSlides[pendingSlideIdx]?.offsetLeft || 0;
+          if (Math.abs(targetX - cinemaTrack.scrollLeft) <= 2) {
+            pendingSlideIdx = null;
+            clearTimeout(pendingClearTimer);
+          } else {
+            return;
+          }
+        }
         const nearest = nearestSlideIndexFromTrack();
         if (nearest !== activeSlideIdx) syncCinemaUi(nearest, { scrollDock: true });
       });
       if (!("onscrollend" in window)) {
         clearTimeout(settleFallbackTimer);
         settleFallbackTimer = setTimeout(() => {
+          pendingSlideIdx = null;
+          clearTimeout(pendingClearTimer);
           const settled = nearestSlideIndexFromTrack();
           syncCinemaUi(settled, { scrollDock: true });
           announceSettledSlide(settled);
-        }, 140);
+        }, 160);
       }
     }, { passive: true });
 
     if ("onscrollend" in window) {
       cinemaTrack.addEventListener("scrollend", () => {
+        pendingSlideIdx = null;
+        clearTimeout(pendingClearTimer);
         const settled = nearestSlideIndexFromTrack();
         syncCinemaUi(settled, { scrollDock: true });
         announceSettledSlide(settled);
@@ -361,6 +389,8 @@
     }
 
     cinemaTrack.addEventListener("pointerdown", () => {
+      pendingSlideIdx = null;
+      clearTimeout(pendingClearTimer);
       if (isTouring) stopAutoTour();
     }, { passive: true });
 
@@ -479,7 +509,8 @@
     btn.addEventListener("click", (e) => showLightbox(Number(btn.dataset.idx || 0), e.currentTarget));
   });
   document.getElementById("cinema-expand-btn")?.addEventListener("click", (e) => {
-    showLightbox(activeSlideIdx, e.currentTarget);
+    const openIdx = pendingSlideIdx !== null ? pendingSlideIdx : activeSlideIdx;
+    showLightbox(openIdx, e.currentTarget);
   });
   document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
   document.getElementById("lightbox-prev")?.addEventListener("click", () => updateLightboxContent(lbIdx - 1));
