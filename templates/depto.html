@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=20261211-cinema" />
 </head>
 <body>
   <header class="site-header">
@@ -71,29 +71,56 @@
       </div>
     </section>
 
-    <section id="galeria" class="depto-gallery-section">
+    <section id="galeria" class="depto-gallery-section" aria-roledescription="carousel" aria-label="Galería fotográfica de {{ apt.i18n.es.name }}">
       <div class="container">
-        <div class="depto-mosaic">
-          <button type="button" class="depto-photo-main js-open-lightbox" data-idx="0" aria-label="Ampliar foto principal de {{ apt.unit_code }}">
-            <img src="{{ apt.gallery[0] }}" alt="{{ apt.i18n.es.name }} foto principal" fetchpriority="high" width="1200" height="900" />
-          </button>
-          <div class="depto-mosaic-grid">
-            {% for img in apt.gallery[1:5] %}
-            <button type="button" class="depto-photo-tile js-open-lightbox" data-idx="{{ loop.index }}" aria-label="Ver foto {{ loop.index + 1 }}">
-              <img src="{{ img }}" alt="{{ apt.i18n.es.name }} foto {{ loop.index + 1 }}" loading="lazy" width="800" height="600" />
-              {% if loop.last and (apt.gallery | length) > 5 %}
-              <span class="depto-photo-more">Ver las {{ apt.gallery | length }} fotos</span>
-              {% endif %}
-            </button>
+        <div class="cinema-shell" id="cinema-shell">
+          <div class="cinema-hud-top">
+            <div class="cinema-pill">
+              <span id="cinema-counter" class="cinema-counter">01 / {{ '%02d' % (apt.gallery | length) }}</span>
+              <span class="cinema-pill-sep" aria-hidden="true">·</span>
+              <span>Unidad {{ apt.unit_code }}</span>
+            </div>
+            <div class="cinema-hud-actions">
+              <button type="button" id="cinema-autoplay-btn" class="cinema-action-btn" aria-label="Reproducir recorrido automático">
+                <span class="cinema-action-icon" id="cinema-autoplay-icon" aria-hidden="true">▶</span>
+                <span data-i18n="tourPlay" id="cinema-autoplay-label">Recorrido</span>
+              </button>
+              <button type="button" id="cinema-expand-btn" class="cinema-action-btn cinema-action-primary" aria-label="Abrir galería en pantalla completa">
+                <span class="cinema-action-icon" aria-hidden="true">⤢</span>
+                <span data-i18n="fullscreenBtn">Pantalla completa</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cinema-nav-layer">
+            <button type="button" id="cinema-prev" class="cinema-arrow cinema-arrow-prev" aria-label="Foto anterior">‹</button>
+            <button type="button" id="cinema-next" class="cinema-arrow cinema-arrow-next" aria-label="Foto siguiente">›</button>
+          </div>
+
+          <div id="cinema-track" class="cinema-track" tabindex="0" role="group" aria-label="Fotos de la unidad">
+            {% for img in apt.gallery %}
+            <div class="cinema-slide{% if loop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="Foto {{ loop.index }} de {{ apt.gallery | length }}" data-idx="{{ loop.index0 }}">
+              <button type="button" class="cinema-slide-trigger js-open-cinema" data-idx="{{ loop.index0 }}" aria-label="Ampliar foto {{ loop.index }} de {{ apt.gallery | length }} en pantalla completa">
+                <img src="{{ img }}" alt="{{ apt.i18n.es.name }} — foto {{ loop.index }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" width="1280" height="800" />
+              </button>
+            </div>
             {% endfor %}
           </div>
-        </div>
-        <div class="depto-gallery-strip" aria-label="Todas las fotos de la unidad">
-          {% for img in apt.gallery %}
-          <button type="button" class="depto-strip-btn js-open-lightbox" data-idx="{{ loop.index0 }}" aria-label="Foto {{ loop.index }} de {{ apt.gallery | length }}">
-            <img src="{{ img }}" alt="{{ apt.unit_code }} foto {{ loop.index }}" loading="lazy" width="320" height="240" />
-          </button>
-          {% endfor %}
+
+          <div class="cinema-progress-bar" aria-hidden="true">
+            <span id="cinema-progress-fill" class="cinema-progress-fill" style="width: {{ (100 / (apt.gallery | length)) | round(2) }}%"></span>
+          </div>
+
+          <nav id="cinema-dock" class="cinema-dock" aria-label="Elegir foto">
+            {% for img in apt.gallery %}
+            <button type="button" class="cinema-thumb" data-idx="{{ loop.index0 }}" {% if loop.first %}aria-current="true"{% endif %} aria-label="Ir a foto {{ loop.index }} de {{ apt.gallery | length }}">
+              <img src="{{ img }}" alt="{{ apt.unit_code }} miniatura {{ loop.index }}" loading="lazy" decoding="async" width="144" height="96" />
+              <span class="cinema-thumb-num">{{ '%02d' % loop.index }}</span>
+            </button>
+            {% endfor %}
+          </nav>
+
+          <p id="cinema-live-status" class="visually-hidden" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -241,22 +268,34 @@
     </div>
   </footer>
 
-  <dialog id="gallery-dialog" class="unit-dialog" closedby="any" aria-labelledby="lightbox-counter">
-    <div class="dialog-card">
-      <div class="dialog-header">
-        <div>
+  <dialog id="gallery-dialog" class="cinema-dialog" closedby="any" aria-labelledby="lightbox-counter">
+    <div class="cinema-dialog-shell">
+      <header class="cinema-dialog-bar">
+        <div class="cinema-dialog-meta">
           <span class="dialog-badge">Unidad {{ apt.unit_code }}</span>
-          <h2 id="lightbox-counter">Foto 1 de {{ apt.gallery | length }}</h2>
+          <h2 id="lightbox-counter" tabindex="-1">01 / {{ '%02d' % (apt.gallery | length) }}</h2>
         </div>
-        <button type="button" id="lightbox-close" class="dialog-close" aria-label="Cerrar galería">&times;</button>
+        <div class="cinema-dialog-actions">
+          <button type="button" id="lightbox-zoom" class="cinema-action-btn" aria-label="Alternar zoom">1x / 2x</button>
+          <button type="button" id="lightbox-close" class="cinema-dialog-close" aria-label="Cerrar galería">&times;</button>
+        </div>
+      </header>
+
+      <div class="cinema-dialog-stage" id="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="cinema-dialog-arrow cinema-dialog-prev" aria-label="Foto anterior">‹</button>
+        <div class="cinema-dialog-frame" id="lightbox-frame">
+          <img id="lightbox-img" src="{{ apt.gallery[0] }}" alt="{{ apt.i18n.es.name }}" width="1600" height="1066" fetchpriority="low" />
+        </div>
+        <button type="button" id="lightbox-next" class="cinema-dialog-arrow cinema-dialog-next" aria-label="Foto siguiente">›</button>
       </div>
-      <div class="lightbox-stage">
-        <img id="lightbox-img" src="{{ apt.gallery[0] }}" alt="{{ apt.i18n.es.name }}" width="1200" height="900" fetchpriority="low" />
-      </div>
-      <div class="lightbox-controls">
-        <button type="button" id="lightbox-prev" class="btn btn-outline-dark btn-sm">‹ Anterior</button>
-        <button type="button" id="lightbox-next" class="btn btn-gold btn-sm">Siguiente ›</button>
-      </div>
+
+      <nav class="cinema-dialog-filmstrip" id="lightbox-filmstrip" aria-label="Miniaturas en modo cine">
+        {% for img in apt.gallery %}
+        <button type="button" class="cinema-film-thumb" data-idx="{{ loop.index0 }}" {% if loop.first %}aria-current="true"{% endif %} aria-label="Ver foto {{ loop.index }} de {{ apt.gallery | length }}">
+          <img src="{{ img }}" alt="{{ apt.unit_code }} foto {{ loop.index }}" loading="lazy" decoding="async" width="120" height="80" />
+        </button>
+        {% endfor %}
+      </nav>
     </div>
   </dialog>
 
@@ -264,7 +303,7 @@
     window.__APT__ = {{ apt_json | safe }};
     window.__OPCION_WEB__ = "{{ opcion_web }}";
   </script>
-  <script src="/static/js/depto.js" defer></script>
+  <script src="/static/js/depto.js?v=20261211-cinema" defer></script>
   <script src="https://passportai.app/static/widget/bot-embed.js" data-bot="{{ badi_bot_slug }}" async></script>
 </body>
 </html>
